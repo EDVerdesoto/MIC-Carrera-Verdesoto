@@ -1,0 +1,38 @@
+{
+  "dataset": "C:\\Users\\Soto\\Videos\\MIC-Carrera-Verdesoto\\06. YOLO\\data_inspections.yaml",
+  "validation_images": 186,
+  "evaluation_mode": "class_aware",
+  "configuration": {
+    "imgsz": 640,
+    "batch": 8,
+    "conf": 0.001,
+    "iou": 0.7,
+    "min_precision": 0.95
+  },
+  "models": [
+    {
+      "model": "YOLOv8n",
+      "run": "auditai_20260716_150607",
+      "weights": "C:\\Users\\Soto\\Videos\\MIC-Carrera-Verdesoto\\06. YOLO\\runs\\auditai_20260716_150607\\weights\\best.pt",
+      "precision": 0.9620967402595435,
+      "recall": 0.9726945547863447,
+      "f1_score": 0.9673666227715324,
+      "map50": 0.9833563310467591,
+      "map50_95": 0.7961376970036499,
+      "min_precision_required": 0.95,
+      "requirement_met": true
+    },
+    {
+      "model": "YOLO11n",
+      "run": "auditai_20260509_184456",
+      "weights": "C:\\Users\\Soto\\Videos\\MIC-Carrera-Verdesoto\\06. YOLO\\runs\\auditai_20260509_184456\\weights\\best.pt",
+      "precision": 0.9908477851052344,
+      "recall": 0.9832068094117674,
+      "f1_score": 0.9870125092912101,
+      "map50": 0.9947585087816935,
+      "map50_95": 0.8901911027627656,
+      "min_precision_required": 0.95,
+      "requirement_met": true
+    }
+  ]
+}

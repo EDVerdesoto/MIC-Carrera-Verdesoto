@@ -1,0 +1,10 @@
+.env
+\capturas_yolo
+\coordenadas_yolo
+\dataset
+06. YOLO/dataset_inspections/
+\test_images
+\debug_errors
+\__pycache__
+\venv
+security_test_report.html

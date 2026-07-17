@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Primary / Teal */
+  --color-primary: #2E788C;
+  --color-primary-dark: #006273;
+  --color-primary-light: #87D3F3;
+
+  /* Success */
+  --color-success: #059669;
+  --color-success-deep: #2E8C72;
+  --color-success-light: #D1FAE5;
+
+  /* Danger */
+  --color-danger: #DC2626;
+  --color-danger-deep: #C02F4F;
+  --color-danger-light: #FEE2E2;
+  --color-danger-border: #FECACA;
+
+  /* Warning / Active nav */
+  --color-warning: #EA580C;
+  --color-warning-light: rgba(245, 158, 11, 0.1);
+
+  /* Info / Reviewed */
+  --color-info: #87D3F3;
+  --color-info-dark: #006273;
+
+  /* Pending */
+  --color-pending: #727272;
+  --color-pending-light: #D8D8D8;
+
+  /* No Video (blue) */
+  --color-novideo: #2563EB;
+  --color-novideo-light: #DBEAFE;
+
+  /* Obstruido (amber/yellow) */
+  --color-obstruido: #B87E00;
+  --color-obstruido-light: rgba(250, 205, 107, 0.93);
+
+  /* Neutrals — Slate scale */
+  --color-slate-950: #0F172A;
+  --color-slate-800: #1E293B;
+  --color-slate-700: #334155;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748B;
+  --color-slate-400: #94A3B8;
+  --color-slate-300: #CBD5E1;
+  --color-slate-200: #E2E8F0;
+  --color-slate-100: #F1F5F9;
+  --color-slate-50: #F8FAFC;
+
+  --font-family-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-button: 0px 1px 2px rgba(0, 0, 0, 0.1);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 11px;
+  --radius-2xl: 12px;
+  --radius-full: 9999px;
+}
+
+/* Base resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  color: var(--color-slate-700);
+  background-color: var(--color-slate-50);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-300);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-400);
+}
+
+/* Custom animation utilities */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out forwards;
+}
+.animate-pulse-soft {
+  animation: pulse-soft 1.8s ease-in-out infinite;
+}
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out forwards;
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}

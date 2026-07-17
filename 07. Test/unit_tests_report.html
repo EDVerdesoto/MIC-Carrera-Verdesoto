@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pruebas unitarias</title>
+<style>
+:root {
+  --bg: #F4F7FB;
+  --surface: #FFFFFF;
+  --text: #1F2937;
+  --muted: #5B6472;
+  --border: #D7DFEA;
+  --primary: #1F4E79;
+  --success: #2E7D32;
+  --danger: #C62828;
+  --warning: #EF6C00;
+  --accent: #8E24AA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--text); }
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px 48px; }
+.header { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+.header h1 { margin: 0 0 8px; font-size: 30px; color: var(--primary); }
+.header p { margin: 6px 0; color: var(--muted); line-height: 1.5; }
+.grid { display: grid; gap: 18px; }
+.grid.kpi { grid-template-columns: repeat(4, minmax(180px, 1fr)); margin-top: 22px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+.kpi-card { padding: 18px 20px; }
+.kpi-title { font-size: 13px; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .04em; }
+.kpi-value { font-size: 34px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.kpi-sub { font-size: 14px; color: var(--muted); }
+.section-title { font-size: 22px; color: var(--primary); margin: 34px 0 14px; }
+.layout-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+.layout-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid var(--border); padding: 12px 10px; text-align: left; vertical-align: top; }
+th { background: #EAF0F7; color: var(--primary); font-size: 14px; }
+td { font-size: 14px; }
+tr:last-child td { border-bottom: none; }
+.badge { display: inline-block; padding: 6px 10px; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 700; }
+.badge.success { background: var(--success); }
+.badge.danger { background: var(--danger); }
+.badge.warning { background: var(--warning); }
+.muted { color: var(--muted); }
+.module-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.module-card { border-top: 8px solid #1F4E79; }
+.module-card h3 { margin: 0 0 6px; font-size: 20px; }
+.module-meta { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+.mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+.mini-box { background: #F7F9FC; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.mini-box .label { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+.mini-box .value { font-size: 20px; font-weight: 700; margin-top: 6px; }
+.progress-track { height: 12px; background: #E8EDF4; border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+.progress-fill { height: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; justify-content: center; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.chart-box { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 450px; }
+.chart-box h3 { margin: 0 0 8px; color: var(--primary); text-align: center; }
+.chart-subtitle { text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+svg text { font-family: Arial, Helvetica, sans-serif; }
+.footer-note { margin-top: 28px; font-size: 13px; color: var(--muted); }
+@media (max-width: 1000px) {
+  .grid.kpi, .layout-2, .layout-2-eq, .module-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  
+<section class="header">
+    <h1>Reporte de Pruebas Unitarias</h1>
+    <p><strong>Fecha de generación original:</strong> 06-Jul-2026 at 11:02:58<br>
+    <div class="grid kpi">
+      <div class="card kpi-card"><div class="kpi-title">Total de pruebas</div><div class="kpi-value">37</div><div class="kpi-sub">Casos unitarios ejecutados</div></div>
+      <div class="card kpi-card"><div class="kpi-title">Pruebas aprobadas</div><div class="kpi-value">37</div><div class="kpi-sub">Resultado satisfactorio</div></div>
+      <div class="card kpi-card"><div class="kpi-title">Tasa de aprobación</div><div class="kpi-value">100.0%</div><div class="kpi-sub">Relación aprobadas / ejecutadas</div></div>
+      <div class="card kpi-card"><div class="kpi-title">Duración acumulada</div><div class="kpi-value">3.30 s</div><div class="kpi-sub">Tiempo total de ejecución</div></div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Visualización de resultados</h2>
+  <section class="layout-2-eq">
+
+    <div class="card chart-box">
+      <h3>Resultado Global de Pruebas</h3>
+      <div class="chart-subtitle">Proporción entre las pruebas aprobadas, no aprobadas y omitidas respecto del total ejecutado.</div>
+      <svg width="360" height="360" viewBox="0 0 360 360" role="img"><circle cx="180" cy="180" r="120" fill="#2E7D32"></circle><text x="180" y="172" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff">37</text><text x="180" y="200" text-anchor="middle" font-size="14" fill="#ffffff">aprobadas</text></svg>
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#2E7D32;"></span>Aprobadas: 37</div>
+        <div class="legend-item"><span class="dot" style="background:#C62828;"></span>No aprobadas: 0</div>
+        <div class="legend-item"><span class="dot" style="background:#ff8306;"></span>Omitidas: 0</div>
+      </div>
+    </div>
+
+    <div class="card chart-box">
+      <h3>Distribución de pruebas ejecutadas</h3>
+      <div class="chart-subtitle">Distribución de las pruebas unitarias ejecutadas entre los módulos funcionales del sistema.</div>
+      <svg width="360" height="360" viewBox="0 0 360 360" role="img"><path d="M 180,180 L 180.000,60.000 A 120,120 0 0,1 270.081,100.719 Z" fill="#1F4E79"></path><text x="213.6" y="105.6" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">13.5%</text><path d="M 180,180 L 270.081,100.719 A 120,120 0 0,1 276.480,251.356 Z" fill="#2E7D32"></path><text x="261.5" y="176.5" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">21.6%</text><path d="M 180,180 L 276.480,251.356 A 120,120 0 0,1 60.972,195.242 Z" fill="#8E24AA"></path><text x="159.4" y="259.0" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">37.8%</text><path d="M 180,180 L 60.972,195.242 A 120,120 0 0,1 180.000,60.000 Z" fill="#EF6C00"></path><text x="118.7" y="126.1" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#ffffff">27.0%</text><circle cx="180" cy="180" r="52" fill="#ffffff"></circle><text x="180" y="174" text-anchor="middle" font-size="24" font-weight="700" fill="#1F2937">37</text><text x="180" y="198" text-anchor="middle" font-size="13" fill="#5B6472">pruebas</text></svg>
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#1F4E79;"></span>Módulo de auditoría: 5</div>
+        <div class="legend-item"><span class="dot" style="background:#2E7D32;"></span>Módulo de reportes y correcciones: 8</div>
+        <div class="legend-item"><span class="dot" style="background:#8E24AA;"></span>Módulo de usuarios y catálogos: 14</div>
+        <div class="legend-item"><span class="dot" style="background:#EF6C00;"></span>Módulo de video: 10</div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Distribución por módulo</h2>
+  <section class="layout-1">
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Módulo</th>
+            <th>Pruebas</th>
+            <th>Duración total</th>
+            <th>Promedio</th>
+            <th>% del total</th>
+            <th>Tasa de aprobación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Módulo de auditoría</strong><br><span class="muted">test_audit_service.py</span></td>
+            <td>5</td>
+            <td>177 ms</td>
+            <td>35 ms</td>
+            <td>13.5%</td>
+            <td><span class="badge success">100.0%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Módulo de reportes y correcciones</strong><br><span class="muted">test_reports_and_corrections.py</span></td>
+            <td>8</td>
+            <td>44 ms</td>
+            <td>6 ms</td>
+            <td>21.6%</td>
+            <td><span class="badge success">100.0%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Módulo de usuarios y catálogos</strong><br><span class="muted">test_user_service.py</span></td>
+            <td>14</td>
+            <td>41 ms</td>
+            <td>3 ms</td>
+            <td>37.8%</td>
+            <td><span class="badge success">100.0%</span></td>
+          </tr>
+          <tr>
+            <td><strong>Módulo de video</strong><br><span class="muted">test_video_service.py</span></td>
+            <td>10</td>
+            <td>58 ms</td>
+            <td>6 ms</td>
+            <td>27.0%</td>
+            <td><span class="badge success">100.0%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <h2 class="section-title">Detalle por módulo</h2>
+  <section class="module-grid">
+
+    <article class="card module-card" style="border-top-color:#1F4E79;">
+      <h3>Módulo de auditoría</h3>
+      <div class="module-meta">Archivo de prueba: test_audit_service.py</div>
+      <div class="mini-grid">
+        <div class="mini-box"><div class="label">Cantidad de pruebas</div><div class="value">5</div></div>
+        <div class="mini-box"><div class="label">Duración total</div><div class="value">177 ms</div></div>
+        <div class="mini-box"><div class="label">Promedio por prueba</div><div class="value">35 ms</div></div>
+        <div class="mini-box"><div class="label">Aprobadas</div><div class="value">5</div></div>
+        <div class="mini-box"><div class="label">Mínima</div><div class="value">1 ms</div></div>
+        <div class="mini-box"><div class="label">Máxima</div><div class="value">131 ms</div></div>
+      </div>
+      <div style="margin-top:8px; font-size:14px;"><strong>Participación del módulo en la suite:</strong> 13.5%</div>
+      <div class="progress-track"><div class="progress-fill" style="width:13.513513513513514%; background:#1F4E79;"></div></div>
+      <div style="margin-top:12px; font-size:14px;"><strong>Tasa de aprobación del módulo:</strong> 100.0%</div>
+      <div class="progress-track"><div class="progress-fill" style="width:100.0%; background:#2E7D32;"></div></div>
+      <div style="margin-top:14px; font-size:14px; color:var(--muted);"><strong>Prueba de mayor duración:</strong> TestAuditLogic::test_yolo_detect_exactly_nine_trays (131 ms)</div>
+    </article>
+
+    <article class="card module-card" style="border-top-color:#2E7D32;">
+      <h3>Módulo de reportes y correcciones</h3>
+      <div class="module-meta">Archivo de prueba: test_reports_and_corrections.py</div>
+      <div class="mini-grid">
+        <div class="mini-box"><div class="label">Cantidad de pruebas</div><div class="value">8</div></div>
+        <div class="mini-box"><div class="label">Duración total</div><div class="value">44 ms</div></div>
+        <div class="mini-box"><div class="label">Promedio por prueba</div><div class="value">6 ms</div></div>
+        <div class="mini-box"><div class="label">Aprobadas</div><div class="value">8</div></div>
+        <div class="mini-box"><div class="label">Mínima</div><div class="value">1 ms</div></div>
+        <div class="mini-box"><div class="label">Máxima</div><div class="value">18 ms</div></div>
+      </div>
+      <div style="margin-top:8px; font-size:14px;"><strong>Participación del módulo en la suite:</strong> 21.6%</div>
+      <div class="progress-track"><div class="progress-fill" style="width:21.62162162162162%; background:#2E7D32;"></div></div>
+      <div style="margin-top:12px; font-size:14px;"><strong>Tasa de aprobación del módulo:</strong> 100.0%</div>
+      <div class="progress-track"><div class="progress-fill" style="width:100.0%; background:#2E7D32;"></div></div>
+      <div style="margin-top:14px; font-size:14px; color:var(--muted);"><strong>Prueba de mayor duración:</strong> TestAuditServiceReportsAndCorrections::test_get_filtered_audits_structured_traceability (18 ms)</div>
+    </article>
+
+    <article class="card module-card" style="border-top-color:#8E24AA;">
+      <h3>Módulo de usuarios y catálogos</h3>
+      <div class="module-meta">Archivo de prueba: test_user_service.py</div>
+      <div class="mini-grid">
+        <div class="mini-box"><div class="label">Cantidad de pruebas</div><div class="value">14</div></div>
+        <div class="mini-box"><div class="label">Duración total</div><div class="value">41 ms</div></div>
+        <div class="mini-box"><div class="label">Promedio por prueba</div><div class="value">3 ms</div></div>
+        <div class="mini-box"><div class="label">Aprobadas</div><div class="value">14</div></div>
+        <div class="mini-box"><div class="label">Mínima</div><div class="value">1 ms</div></div>
+        <div class="mini-box"><div class="label">Máxima</div><div class="value">5 ms</div></div>
+      </div>
+      <div style="margin-top:8px; font-size:14px;"><strong>Participación del módulo en la suite:</strong> 37.8%</div>
+      <div class="progress-track"><div class="progress-fill" style="width:37.83783783783784%; background:#8E24AA;"></div></div>
+      <div style="margin-top:12px; font-size:14px;"><strong>Tasa de aprobación del módulo:</strong> 100.0%</div>
+      <div class="progress-track"><div class="progress-fill" style="width:100.0%; background:#2E7D32;"></div></div>
+      <div style="margin-top:14px; font-size:14px; color:var(--muted);"><strong>Prueba de mayor duración:</strong> TestUserService::test_assign_station_existing (5 ms)</div>
+    </article>
+
+    <article class="card module-card" style="border-top-color:#EF6C00;">
+      <h3>Módulo de video</h3>
+      <div class="module-meta">Archivo de prueba: test_video_service.py</div>
+      <div class="mini-grid">
+        <div class="mini-box"><div class="label">Cantidad de pruebas</div><div class="value">10</div></div>
+        <div class="mini-box"><div class="label">Duración total</div><div class="value">58 ms</div></div>
+        <div class="mini-box"><div class="label">Promedio por prueba</div><div class="value">6 ms</div></div>
+        <div class="mini-box"><div class="label">Aprobadas</div><div class="value">10</div></div>
+        <div class="mini-box"><div class="label">Mínima</div><div class="value">3 ms</div></div>
+        <div class="mini-box"><div class="label">Máxima</div><div class="value">16 ms</div></div>
+      </div>
+      <div style="margin-top:8px; font-size:14px;"><strong>Participación del módulo en la suite:</strong> 27.0%</div>
+      <div class="progress-track"><div class="progress-fill" style="width:27.027027027027028%; background:#EF6C00;"></div></div>
+      <div style="margin-top:12px; font-size:14px;"><strong>Tasa de aprobación del módulo:</strong> 100.0%</div>
+      <div class="progress-track"><div class="progress-fill" style="width:100.0%; background:#2E7D32;"></div></div>
+      <div style="margin-top:14px; font-size:14px; color:var(--muted);"><strong>Prueba de mayor duración:</strong> TestVideoService::test_capture_burst_frames_ignores_dark_frames (16 ms)</div>
+    </article>
+  </section>
+
+  <h2 class="section-title">Listado detallado de pruebas por módulo</h2>
+  <section class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Módulo</th>
+          <th>Clase de prueba</th>
+          <th>Prueba</th>
+          <th>Resultado</th>
+          <th>Duración</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Módulo de auditoría</td>
+          <td>TestAuditLogic</td>
+          <td>test_color_analyzer_approved_logic</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>2 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de auditoría</td>
+          <td>TestAuditLogic</td>
+          <td>test_color_analyzer_incident_logic</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>3 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de auditoría</td>
+          <td>TestAuditLogic</td>
+          <td>test_remampling_on_obstruction</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>1 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de auditoría</td>
+          <td>TestAuditLogic</td>
+          <td>test_yolo_detect_exactly_nine_trays</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>131 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de auditoría</td>
+          <td>TestAuditLogic</td>
+          <td>test_yolo_detect_insufficient_trays</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>40 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de reportes y correcciones</td>
+          <td>TestAuditServiceReportsAndCorrections</td>
+          <td>test_get_filtered_audits_role_restriction</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>6 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de reportes y correcciones</td>
+          <td>TestAuditServiceReportsAndCorrections</td>
+          <td>test_get_filtered_audits_structured_traceability</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>18 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de reportes y correcciones</td>
+          <td>TestAuditServiceReportsAndCorrections</td>
+          <td>test_get_inspection_by_id_video_playback</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>5 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de reportes y correcciones</td>
+          <td>TestAuditServiceReportsAndCorrections</td>
+          <td>test_update_inspection_correction_full_modification</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>8 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de reportes y correcciones</td>
+          <td>TestAuditServiceReportsAndCorrections</td>
+          <td>test_update_inspection_correction_not_found</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>4 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de reportes y correcciones</td>
+          <td>TestCatalogServiceConfiguration</td>
+          <td>test_get_all_assignments_visualization</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>1 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de reportes y correcciones</td>
+          <td>TestCatalogServiceConfiguration</td>
+          <td>test_get_all_audit_types_visualization</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>1 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de reportes y correcciones</td>
+          <td>TestCatalogServiceConfiguration</td>
+          <td>test_get_all_stations_visualization</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>1 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestCatalogService</td>
+          <td>test_get_all_assignments</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>1 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestCatalogService</td>
+          <td>test_get_all_audit_types</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>1 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestCatalogService</td>
+          <td>test_get_all_stations</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>1 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestCatalogService</td>
+          <td>test_get_all_statuses</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>2 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestCatalogService</td>
+          <td>test_get_schedules_by_config</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>2 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestUserService</td>
+          <td>test_assign_station_existing</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>5 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestUserService</td>
+          <td>test_assign_station_new</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>4 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestUserService</td>
+          <td>test_create_new_user</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>3 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestUserService</td>
+          <td>test_delete_user</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>3 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestUserService</td>
+          <td>test_get_all_users</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>3 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestUserService</td>
+          <td>test_remove_station_assignment_not_found</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>4 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestUserService</td>
+          <td>test_remove_station_assignment_success</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>5 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestUserService</td>
+          <td>test_update_user_role_not_found</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>3 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de usuarios y catálogos</td>
+          <td>TestUserService</td>
+          <td>test_update_user_role_success</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>4 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de video</td>
+          <td>TestVideoService</td>
+          <td>test_authenticate_cognito_success</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>4 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de video</td>
+          <td>TestVideoService</td>
+          <td>test_capture_burst_frames_ignores_dark_frames</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>16 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de video</td>
+          <td>TestVideoService</td>
+          <td>test_capture_burst_frames_short_video</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>4 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de video</td>
+          <td>TestVideoService</td>
+          <td>test_capture_burst_frames_success</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>13 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de video</td>
+          <td>TestVideoService</td>
+          <td>test_get_frame_as_bytes_invalid_url</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>3 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de video</td>
+          <td>TestVideoService</td>
+          <td>test_get_frame_as_bytes_success</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>4 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de video</td>
+          <td>TestVideoService</td>
+          <td>test_get_video_url_empty_response</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>3 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de video</td>
+          <td>TestVideoService</td>
+          <td>test_get_video_url_out_of_time_bounds</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>3 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de video</td>
+          <td>TestVideoService</td>
+          <td>test_get_video_url_pagination</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>4 ms</td>
+        </tr>
+        <tr>
+          <td>Módulo de video</td>
+          <td>TestVideoService</td>
+          <td>test_get_video_url_valid_hour_match</td>
+          <td><span class="badge success">Aprobada</span></td>
+          <td>4 ms</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <h2 class="section-title">Entorno de ejecución</h2>
+  <section class="card table-wrap">
+    <table>
+      <tbody>
+        <tr><th style="width:220px;">Python</th><td>3.11.0</td></tr>
+        <tr><th>Plataforma</th><td>Windows-10-10.0.26200-SP0</td></tr>
+        <tr><th>Pytest</th><td>9.1.1</td></tr>
+        <tr><th>Pluggy</th><td>1.6.0</td></tr>
+        <tr><th>Plugins</th><td>anyio 4.14.1, html 4.2.0, metadata 3.1.1</td></tr>
+        <tr><th>JAVA_HOME</th><td>C:\Program Files\Java\jdk-17</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <p class="footer-note">Nota: este reporte reorganiza la salida original de <em>pytest-html</em> en una estructura más adecuada para documentación académica, priorizando la agrupación por módulo, la estadística descriptiva y la claridad visual con colores lisos.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+model,run,weights,precision,recall,f1_score,map50,map50_95,min_precision_required,requirement_met
+YOLOv8n,auditai_20260716_150607,C:\Users\Soto\Videos\MIC-Carrera-Verdesoto\06. YOLO\runs\auditai_20260716_150607\weights\best.pt,0.9620967402595435,0.9726945547863447,0.9673666227715324,0.9833563310467591,0.7961376970036499,0.95,True
+YOLO11n,auditai_20260509_184456,C:\Users\Soto\Videos\MIC-Carrera-Verdesoto\06. YOLO\runs\auditai_20260509_184456\weights\best.pt,0.9908477851052344,0.9832068094117674,0.9870125092912101,0.9947585087816935,0.8901911027627656,0.95,True

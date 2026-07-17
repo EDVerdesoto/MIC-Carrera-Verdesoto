@@ -1,0 +1,374 @@
+{
+  "generated_at_utc": "2026-07-11T23:09:25.775024+00:00",
+  "summary": {
+    "test_configuration": {
+      "start_date": "2026-06-10",
+      "end_date": "2026-07-10",
+      "inclusive_days": 31,
+      "standard_time_seconds": 240.0,
+      "execution_mode": "sequential",
+      "authentication_included_in_measurement": false
+    },
+    "requests": {
+      "total": 31,
+      "successful": 31,
+      "failed": 0
+    },
+    "statistics": {
+      "sample_size": 31,
+      "mean_seconds": 17.46283,
+      "mean_minutes": 0.291047,
+      "median_seconds": 16.106966,
+      "sample_standard_deviation_seconds": 6.728256,
+      "minimum_seconds": 11.707193,
+      "maximum_seconds": 51.272348,
+      "p95_seconds": 22.734029,
+      "executions_at_or_below_240_seconds": 31,
+      "compliance_percentage": 100.0,
+      "mean_time_reduction_percentage": 92.7238
+    }
+  },
+  "executions": [
+    {
+      "execution_number": 1,
+      "audit_date": "2026-06-10",
+      "started_at_utc": "2026-07-11T23:00:24.335277+00:00",
+      "finished_at_utc": "2026-07-11T23:00:48.727088+00:00",
+      "elapsed_seconds": 24.39173,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-10\", \"total_processing_time_sec\": 20.68, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"NORMAL\", \"processing_time\": 14.12, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 20.05, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 13.29, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 18.27, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 12.85, ",
+      "error": null
+    },
+    {
+      "execution_number": 2,
+      "audit_date": "2026-06-11",
+      "started_at_utc": "2026-07-11T23:00:48.727088+00:00",
+      "finished_at_utc": "2026-07-11T23:01:04.445288+00:00",
+      "elapsed_seconds": 15.718548,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-11\", \"total_processing_time_sec\": 15.35, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 13.12, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 10.36, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"NORMAL\", \"processing_time\": 5.3, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 7.64, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 14.59, \"de",
+      "error": null
+    },
+    {
+      "execution_number": 3,
+      "audit_date": "2026-06-12",
+      "started_at_utc": "2026-07-11T23:01:04.446263+00:00",
+      "finished_at_utc": "2026-07-11T23:01:55.718594+00:00",
+      "elapsed_seconds": 51.272348,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-12\", \"total_processing_time_sec\": 50.87, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"ERROR\", \"processing_time\": 48.96, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 15.99, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"ERROR\", \"processing_time\": 50.34, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"NORMAL\", \"processing_time\": 11.82, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"NORMAL\", \"processing_time\": 9.36, \"detail\":",
+      "error": null
+    },
+    {
+      "execution_number": 4,
+      "audit_date": "2026-06-13",
+      "started_at_utc": "2026-07-11T23:01:55.718594+00:00",
+      "finished_at_utc": "2026-07-11T23:02:13.562013+00:00",
+      "elapsed_seconds": 17.843146,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-13\", \"total_processing_time_sec\": 17.43, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 15.35, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 13.52, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"NORMAL\", \"processing_time\": 9.8, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 7.31, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 5.31, \"det",
+      "error": null
+    },
+    {
+      "execution_number": 5,
+      "audit_date": "2026-06-14",
+      "started_at_utc": "2026-07-11T23:02:13.562013+00:00",
+      "finished_at_utc": "2026-07-11T23:02:30.003765+00:00",
+      "elapsed_seconds": 16.441632,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-14\", \"total_processing_time_sec\": 16.12, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 5.37, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 9.0, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 7.26, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 13.41, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 11.42, \"d",
+      "error": null
+    },
+    {
+      "execution_number": 6,
+      "audit_date": "2026-06-15",
+      "started_at_utc": "2026-07-11T23:02:30.003765+00:00",
+      "finished_at_utc": "2026-07-11T23:02:48.843667+00:00",
+      "elapsed_seconds": 18.839333,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-15\", \"total_processing_time_sec\": 18.46, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"NORMAL\", \"processing_time\": 4.76, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 11.38, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"NORMAL\", \"processing_time\": 12.91, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 8.75, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 7.21, \"deta",
+      "error": null
+    },
+    {
+      "execution_number": 7,
+      "audit_date": "2026-06-16",
+      "started_at_utc": "2026-07-11T23:02:48.843667+00:00",
+      "finished_at_utc": "2026-07-11T23:03:09.920446+00:00",
+      "elapsed_seconds": 21.076329,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-16\", \"total_processing_time_sec\": 20.65, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"NORMAL\", \"processing_time\": 10.31, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 13.28, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 7.27, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 5.08, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 9.26, \"de",
+      "error": null
+    },
+    {
+      "execution_number": 8,
+      "audit_date": "2026-06-17",
+      "started_at_utc": "2026-07-11T23:03:09.920446+00:00",
+      "finished_at_utc": "2026-07-11T23:03:25.579199+00:00",
+      "elapsed_seconds": 15.65944,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-17\", \"total_processing_time_sec\": 15.34, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 14.84, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 9.17, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 7.14, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 13.04, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"NORMAL\", \"processing_time\": 5.08, \"de",
+      "error": null
+    },
+    {
+      "execution_number": 9,
+      "audit_date": "2026-06-18",
+      "started_at_utc": "2026-07-11T23:03:25.580198+00:00",
+      "finished_at_utc": "2026-07-11T23:03:40.837178+00:00",
+      "elapsed_seconds": 15.256966,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-18\", \"total_processing_time_sec\": 14.93, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 14.42, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"NORMAL\", \"processing_time\": 7.55, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 5.2, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 9.72, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 12.51, \"det",
+      "error": null
+    },
+    {
+      "execution_number": 10,
+      "audit_date": "2026-06-19",
+      "started_at_utc": "2026-07-11T23:03:40.837178+00:00",
+      "finished_at_utc": "2026-07-11T23:03:58.001820+00:00",
+      "elapsed_seconds": 17.164539,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-19\", \"total_processing_time_sec\": 16.78, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"NORMAL\", \"processing_time\": 5.08, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 14.39, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 16.26, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 13.06, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 6.82, \"d",
+      "error": null
+    },
+    {
+      "execution_number": 11,
+      "audit_date": "2026-06-20",
+      "started_at_utc": "2026-07-11T23:03:58.001820+00:00",
+      "finished_at_utc": "2026-07-11T23:04:15.457851+00:00",
+      "elapsed_seconds": 17.456178,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-20\", \"total_processing_time_sec\": 17.11, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 16.56, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 7.19, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 4.75, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 9.18, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 12.62, \"",
+      "error": null
+    },
+    {
+      "execution_number": 12,
+      "audit_date": "2026-06-21",
+      "started_at_utc": "2026-07-11T23:04:15.458870+00:00",
+      "finished_at_utc": "2026-07-11T23:04:31.566109+00:00",
+      "elapsed_seconds": 16.106966,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-21\", \"total_processing_time_sec\": 15.55, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 9.93, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 15.01, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 5.94, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 7.34, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 13.72, \"",
+      "error": null
+    },
+    {
+      "execution_number": 13,
+      "audit_date": "2026-06-22",
+      "started_at_utc": "2026-07-11T23:04:31.566109+00:00",
+      "finished_at_utc": "2026-07-11T23:04:46.949948+00:00",
+      "elapsed_seconds": 15.38451,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-22\", \"total_processing_time_sec\": 15.04, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 12.41, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 9.1, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"NORMAL\", \"processing_time\": 5.41, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"NORMAL\", \"processing_time\": 14.55, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 7.66, \"detai",
+      "error": null
+    },
+    {
+      "execution_number": 14,
+      "audit_date": "2026-06-23",
+      "started_at_utc": "2026-07-11T23:04:46.951002+00:00",
+      "finished_at_utc": "2026-07-11T23:05:03.416808+00:00",
+      "elapsed_seconds": 16.465822,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-23\", \"total_processing_time_sec\": 16.11, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 8.89, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 7.61, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 6.56, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 15.39, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 13.15, \"",
+      "error": null
+    },
+    {
+      "execution_number": 15,
+      "audit_date": "2026-06-24",
+      "started_at_utc": "2026-07-11T23:05:03.416808+00:00",
+      "finished_at_utc": "2026-07-11T23:05:19.725078+00:00",
+      "elapsed_seconds": 16.307893,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-24\", \"total_processing_time_sec\": 15.95, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 6.99, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 9.44, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"NORMAL\", \"processing_time\": 5.63, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 13.71, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 15.11, \"de",
+      "error": null
+    },
+    {
+      "execution_number": 16,
+      "audit_date": "2026-06-25",
+      "started_at_utc": "2026-07-11T23:05:19.725078+00:00",
+      "finished_at_utc": "2026-07-11T23:05:37.114636+00:00",
+      "elapsed_seconds": 17.389725,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-25\", \"total_processing_time_sec\": 17.02, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 16.51, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 14.64, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"NORMAL\", \"processing_time\": 5.0, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"NORMAL\", \"processing_time\": 12.8, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 9.17, \"detai",
+      "error": null
+    },
+    {
+      "execution_number": 17,
+      "audit_date": "2026-06-26",
+      "started_at_utc": "2026-07-11T23:05:37.114636+00:00",
+      "finished_at_utc": "2026-07-11T23:05:56.358754+00:00",
+      "elapsed_seconds": 19.243936,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-26\", \"total_processing_time_sec\": 18.88, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 13.21, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 18.35, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 5.31, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 15.33, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 7.3, \"",
+      "error": null
+    },
+    {
+      "execution_number": 18,
+      "audit_date": "2026-06-27",
+      "started_at_utc": "2026-07-11T23:05:56.359738+00:00",
+      "finished_at_utc": "2026-07-11T23:06:12.914760+00:00",
+      "elapsed_seconds": 16.554805,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-27\", \"total_processing_time_sec\": 16.2, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 11.84, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 7.58, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 9.15, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 14.21, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 5.59, \"d",
+      "error": null
+    },
+    {
+      "execution_number": 19,
+      "audit_date": "2026-06-28",
+      "started_at_utc": "2026-07-11T23:06:12.914760+00:00",
+      "finished_at_utc": "2026-07-11T23:06:28.830997+00:00",
+      "elapsed_seconds": 15.916001,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-28\", \"total_processing_time_sec\": 15.55, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 15.02, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 5.45, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 9.53, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"NORMAL\", \"processing_time\": 13.18, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"NORMAL\", \"processing_time\": 7.23, \"deta",
+      "error": null
+    },
+    {
+      "execution_number": 20,
+      "audit_date": "2026-06-29",
+      "started_at_utc": "2026-07-11T23:06:28.830997+00:00",
+      "finished_at_utc": "2026-07-11T23:06:46.732253+00:00",
+      "elapsed_seconds": 17.900813,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-29\", \"total_processing_time_sec\": 17.59, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 11.84, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 13.21, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 10.54, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 8.94, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 14.96,",
+      "error": null
+    },
+    {
+      "execution_number": 21,
+      "audit_date": "2026-06-30",
+      "started_at_utc": "2026-07-11T23:06:46.732253+00:00",
+      "finished_at_utc": "2026-07-11T23:07:03.096094+00:00",
+      "elapsed_seconds": 16.363828,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-06-30\", \"total_processing_time_sec\": 16.03, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 9.54, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 15.53, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 7.69, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 5.41, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 13.22, \"",
+      "error": null
+    },
+    {
+      "execution_number": 22,
+      "audit_date": "2026-07-01",
+      "started_at_utc": "2026-07-11T23:07:03.096094+00:00",
+      "finished_at_utc": "2026-07-11T23:07:16.226013+00:00",
+      "elapsed_seconds": 13.129863,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-07-01\", \"total_processing_time_sec\": 12.74, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 5.59, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 4.55, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 10.83, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"NORMAL\", \"processing_time\": 11.39, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 8.53, \"de",
+      "error": null
+    },
+    {
+      "execution_number": 23,
+      "audit_date": "2026-07-02",
+      "started_at_utc": "2026-07-11T23:07:16.226934+00:00",
+      "finished_at_utc": "2026-07-11T23:07:28.982094+00:00",
+      "elapsed_seconds": 12.755447,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-07-02\", \"total_processing_time_sec\": 12.39, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"NORMAL\", \"processing_time\": 4.32, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 5.93, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 6.91, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 9.61, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 9.93, \"deta",
+      "error": null
+    },
+    {
+      "execution_number": 24,
+      "audit_date": "2026-07-03",
+      "started_at_utc": "2026-07-11T23:07:28.982094+00:00",
+      "finished_at_utc": "2026-07-11T23:07:43.674153+00:00",
+      "elapsed_seconds": 14.691706,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-07-03\", \"total_processing_time_sec\": 14.31, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 11.44, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"NORMAL\", \"processing_time\": 8.8, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 5.94, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 4.38, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 10.94, \"det",
+      "error": null
+    },
+    {
+      "execution_number": 25,
+      "audit_date": "2026-07-04",
+      "started_at_utc": "2026-07-11T23:07:43.674153+00:00",
+      "finished_at_utc": "2026-07-11T23:07:56.606449+00:00",
+      "elapsed_seconds": 12.932551,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-07-04\", \"total_processing_time_sec\": 12.57, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 9.18, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 10.16, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 5.84, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 7.46, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 4.89, \"d",
+      "error": null
+    },
+    {
+      "execution_number": 26,
+      "audit_date": "2026-07-05",
+      "started_at_utc": "2026-07-11T23:07:56.607408+00:00",
+      "finished_at_utc": "2026-07-11T23:08:12.582314+00:00",
+      "elapsed_seconds": 15.974913,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-07-05\", \"total_processing_time_sec\": 15.64, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"NORMAL\", \"processing_time\": 5.27, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"NORMAL\", \"processing_time\": 7.13, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 9.19, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 10.39, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 12.76, \"deta",
+      "error": null
+    },
+    {
+      "execution_number": 27,
+      "audit_date": "2026-07-06",
+      "started_at_utc": "2026-07-11T23:08:12.582314+00:00",
+      "finished_at_utc": "2026-07-11T23:08:28.375581+00:00",
+      "elapsed_seconds": 15.794478,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-07-06\", \"total_processing_time_sec\": 15.48, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 9.36, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 6.25, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 4.77, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 8.41, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 14.98, \"d",
+      "error": null
+    },
+    {
+      "execution_number": 28,
+      "audit_date": "2026-07-07",
+      "started_at_utc": "2026-07-11T23:08:28.375581+00:00",
+      "finished_at_utc": "2026-07-11T23:08:43.908622+00:00",
+      "elapsed_seconds": 15.538389,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-07-07\", \"total_processing_time_sec\": 15.15, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 3.43, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 6.35, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 8.01, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 11.97, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 9.74, \"d",
+      "error": null
+    },
+    {
+      "execution_number": 29,
+      "audit_date": "2026-07-08",
+      "started_at_utc": "2026-07-11T23:08:43.908622+00:00",
+      "finished_at_utc": "2026-07-11T23:08:55.623334+00:00",
+      "elapsed_seconds": 11.707193,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-07-08\", \"total_processing_time_sec\": 11.4, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"NO_VIDEO\", \"processing_time\": 3.66, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 10.31, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 6.6, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 8.23, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 5.12, \"det",
+      "error": null
+    },
+    {
+      "execution_number": 30,
+      "audit_date": "2026-07-09",
+      "started_at_utc": "2026-07-11T23:08:55.623334+00:00",
+      "finished_at_utc": "2026-07-11T23:09:10.127939+00:00",
+      "elapsed_seconds": 14.504928,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-07-09\", \"total_processing_time_sec\": 13.93, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 6.5, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 10.39, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 9.06, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"INCIDENT\", \"processing_time\": 12.61, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"INCIDENT\", \"processing_time\": 5.12, \"d",
+      "error": null
+    },
+    {
+      "execution_number": 31,
+      "audit_date": "2026-07-10",
+      "started_at_utc": "2026-07-11T23:09:10.127939+00:00",
+      "finished_at_utc": "2026-07-11T23:09:25.692392+00:00",
+      "elapsed_seconds": 15.563762,
+      "status_code": 200,
+      "success": true,
+      "response_excerpt": "{\"station\": \"New Hope - Assembly\", \"date\": \"2026-07-10\", \"total_processing_time_sec\": 15.21, \"summary_by_hour\": [{\"hour\": 10, \"status\": \"INCIDENT\", \"processing_time\": 12.23, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 12, \"status\": \"INCIDENT\", \"processing_time\": 9.15, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 14, \"status\": \"INCIDENT\", \"processing_time\": 6.39, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 16, \"status\": \"NORMAL\", \"processing_time\": 4.89, \"detail\": \"Operación completada con éxito.\"}, {\"hour\": 18, \"status\": \"NORMAL\", \"processing_time\": 11.63, \"deta",
+      "error": null
+    }
+  ]
+}

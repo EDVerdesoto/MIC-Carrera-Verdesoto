@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title id="head-title">Reporte de Pruebas de Integración</title>
+<style type="text/css">body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  /* do not increase min-width as some may use split screens */
+  min-width: 800px;
+  color: #999;
+}
+
+h1 {
+  font-size: 24px;
+  color: black;
+}
+
+h2 {
+  font-size: 16px;
+  color: black;
+}
+
+p {
+  color: black;
+}
+
+a {
+  color: #999;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/******************************
+ * SUMMARY INFORMATION
+ ******************************/
+#environment td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  vertical-align: top;
+}
+#environment tr:nth-child(odd) {
+  background-color: #f6f6f6;
+}
+#environment ul {
+  margin: 0;
+  padding: 0 20px;
+}
+
+/******************************
+ * TEST RESULT COLORS
+ ******************************/
+span.passed,
+.passed .col-result {
+  color: green;
+}
+
+span.skipped,
+span.xfailed,
+span.rerun,
+.skipped .col-result,
+.xfailed .col-result,
+.rerun .col-result {
+  color: orange;
+}
+
+span.error,
+span.failed,
+span.xpassed,
+.error .col-result,
+.failed .col-result,
+.xpassed .col-result {
+  color: red;
+}
+
+.col-links__extra {
+  margin-right: 3px;
+}
+
+/******************************
+ * RESULTS TABLE
+ *
+ * 1. Table Layout
+ * 2. Extra
+ * 3. Sorting items
+ *
+ ******************************/
+/*------------------
+ * 1. Table Layout
+ *------------------*/
+#results-table {
+  border: 1px solid #e6e6e6;
+  color: #999;
+  font-size: 12px;
+  width: 100%;
+}
+#results-table th,
+#results-table td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  text-align: left;
+}
+#results-table th {
+  font-weight: bold;
+}
+
+/*------------------
+ * 2. Extra
+ *------------------*/
+.logwrapper {
+  max-height: 230px;
+  overflow-y: scroll;
+  background-color: #e6e6e6;
+}
+.logwrapper.expanded {
+  max-height: none;
+}
+.logwrapper.expanded .logexpander:after {
+  content: "collapse [-]";
+}
+.logwrapper .logexpander {
+  z-index: 1;
+  position: sticky;
+  top: 10px;
+  width: max-content;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 5px 7px;
+  margin: 10px 0 10px calc(100% - 80px);
+  cursor: pointer;
+  background-color: #e6e6e6;
+}
+.logwrapper .logexpander:after {
+  content: "expand [+]";
+}
+.logwrapper .logexpander:hover {
+  color: #000;
+  border-color: #000;
+}
+.logwrapper .log {
+  min-height: 40px;
+  position: relative;
+  top: -50px;
+  height: calc(100% + 50px);
+  border: 1px solid #e6e6e6;
+  color: black;
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  padding: 5px;
+  padding-right: 80px;
+  white-space: pre-wrap;
+}
+
+div.media {
+  border: 1px solid #e6e6e6;
+  float: right;
+  height: 240px;
+  margin: 0 5px;
+  overflow: hidden;
+  width: 320px;
+}
+
+.media-container {
+  display: grid;
+  grid-template-columns: 25px auto 25px;
+  align-items: center;
+  flex: 1 1;
+  overflow: hidden;
+  height: 200px;
+}
+
+.media-container--fullscreen {
+  grid-template-columns: 0px auto 0px;
+}
+
+.media-container__nav--right,
+.media-container__nav--left {
+  text-align: center;
+  cursor: pointer;
+}
+
+.media-container__viewport {
+  cursor: pointer;
+  text-align: center;
+  height: inherit;
+}
+.media-container__viewport img,
+.media-container__viewport video {
+  object-fit: cover;
+  width: 100%;
+  max-height: 100%;
+}
+
+.media__name,
+.media__counter {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex: 0 0 25px;
+  align-items: center;
+}
+
+.collapsible td:not(.col-links) {
+  cursor: pointer;
+}
+.collapsible td:not(.col-links):hover::after {
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.col-result {
+  width: 130px;
+}
+.col-result:hover::after {
+  content: " (hide details)";
+}
+
+.col-result.collapsed:hover::after {
+  content: " (show details)";
+}
+
+#environment-header h2:hover::after {
+  content: " (hide details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#environment-header.collapsed h2:hover::after {
+  content: " (show details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/*------------------
+ * 3. Sorting items
+ *------------------*/
+.sortable {
+  cursor: pointer;
+}
+.sortable.desc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: -12.5px;
+  border: 10px solid #4caf50;
+  border-bottom: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+.sortable.asc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: 12.5px;
+  border: 10px solid #4caf50;
+  border-top: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.hidden, .summary__reload__button.hidden {
+  display: none;
+}
+
+.summary__data {
+  flex: 0 0 550px;
+}
+.summary__reload {
+  flex: 1 1;
+  display: flex;
+  justify-content: center;
+}
+.summary__reload__button {
+  flex: 0 0 300px;
+  display: flex;
+  color: white;
+  font-weight: bold;
+  background-color: #4caf50;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.summary__reload__button:hover {
+  background-color: #46a049;
+}
+.summary__spacer {
+  flex: 0 0 550px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.filters,
+.collapse {
+  display: flex;
+  align-items: center;
+}
+.filters button,
+.collapse button {
+  color: #999;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.filters button:hover,
+.collapse button:hover {
+  color: #ccc;
+}
+
+.filter__label {
+  margin-right: 10px;
+}
+
+      </style>
+<style>
+:root {
+  --navy: #0f172a;
+  --navy-2: #1e293b;
+  --blue: #2563eb;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --line: #dbe4ee;
+  --text: #172033;
+  --muted: #64748b;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 980px;
+  margin: 0;
+  background: #eef3f8;
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.report-hero {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 42px max(48px, calc((100vw - 1320px) / 2));
+  border-bottom: 5px solid var(--blue);
+}
+
+.hero-eyebrow,
+.section-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: #60a5fa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-layout {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.report-hero h1 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 34px;
+  line-height: 1.12;
+}
+
+.report-hero p {
+  max-width: 760px;
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+.hero-meta {
+  display: grid;
+  min-width: 255px;
+  gap: 8px;
+}
+
+.hero-meta span {
+  padding: 8px 11px;
+  border: 1px solid #334155;
+  background: #172033;
+  color: #dbeafe;
+  font-size: 12px;
+}
+
+.report-shell,
+body > #environment-header,
+body > #environment,
+body > .summary,
+body > #results-table {
+  width: min(1320px, calc(100% - 64px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.report-shell {
+  padding: 32px 0 8px;
+}
+
+.executive-section,
+.integration-section,
+.modules-section,
+.technical-section {
+  margin-bottom: 28px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+  margin-bottom: 18px;
+}
+
+.section-heading h2,
+.card-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.section-heading > p,
+.card-heading p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.kpi-card {
+  min-height: 128px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 4px solid #64748b;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.kpi-card.kpi-success { border-top-color: #16a34a; }
+.kpi-card.kpi-warning { border-top-color: #f59e0b; }
+
+.kpi-label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kpi-card strong {
+  display: block;
+  margin: 7px 0 3px;
+  color: var(--navy);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.kpi-card small { color: var(--muted); }
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.chart-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.card-heading { margin-bottom: 18px; }
+.card-heading p { margin-top: 8px; }
+
+.chart-layout {
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.donut-svg {
+  width: 220px;
+  height: 220px;
+  overflow: visible;
+}
+
+.donut-main {
+  fill: var(--navy);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.donut-sub {
+  fill: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.chart-legend {
+  display: grid;
+  gap: 9px;
+}
+
+.chart-legend > div {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.chart-legend span { color: #475569; }
+.chart-legend strong { color: var(--navy); }
+
+.chart-note {
+  margin-top: 15px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--blue);
+  background: #eff6ff;
+  color: #334155;
+}
+
+.integration-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1.15fr auto 1fr auto 1.1fr;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.flow-node {
+  min-height: 135px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: center;
+}
+
+.flow-node span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-weight: 800;
+}
+
+.flow-node strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+
+.flow-node small {
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.flow-arrow {
+  align-self: center;
+  color: #94a3b8;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.module-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.module-card:last-child {
+  grid-column: 1 / -1;
+}
+
+.module-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.module-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.module-icon-audits { background: #2563eb; }
+.module-icon-users { background: #7c3aed; }
+.module-icon-catalogs { background: #0f766e; }
+.module-icon-auth { background: #ea580c; }
+.module-icon-main { background: #475569; }
+
+.module-card h3 {
+  margin: 0 0 3px;
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.relation {
+  margin: 0;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.module-description {
+  margin: 15px 0;
+  color: #475569;
+}
+
+.endpoint-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.endpoint-chip,
+.endpoint-line {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.endpoint-chip {
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e3a5f;
+  font-size: 11px;
+}
+
+.module-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e8eef5;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.scope-note {
+  margin-bottom: 28px;
+  padding: 15px 18px;
+  border: 1px solid #f2d08a;
+  border-left: 5px solid #f59e0b;
+  background: #fffbeb;
+  color: #664d12;
+}
+
+#environment-header,
+#environment,
+.summary,
+#results-table {
+  width: min(1320px, calc(100% - 64px));
+}
+
+#environment-header {
+  margin-top: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: var(--navy);
+  cursor: pointer;
+}
+
+#environment-header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+#environment {
+  margin-bottom: 20px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+#environment td {
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+}
+
+#environment tr:nth-child(odd) {
+  background: #f8fafc;
+}
+
+.summary {
+  margin-top: 20px;
+  margin-bottom: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.summary__data { flex: 1 1 auto; }
+
+.summary h2 {
+  margin-top: 0;
+  color: var(--navy);
+  font-size: 19px;
+}
+
+.run-count {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.filters {
+  flex-wrap: wrap;
+  gap: 5px 0;
+}
+
+.filters span {
+  margin-right: 10px;
+  font-weight: 700;
+}
+
+.filters input { accent-color: var(--blue); }
+
+.collapse button,
+.filters button {
+  color: var(--blue);
+}
+
+#results-table {
+  margin-bottom: 48px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+#results-table th {
+  padding: 12px 10px;
+  border: 1px solid #334155;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+#results-table td {
+  padding: 11px 10px;
+  border: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+#results-table tbody:nth-of-type(even) .collapsible {
+  background: #f8fafc;
+}
+
+.col-result { width: 115px; }
+.col-duration { width: 105px; font-weight: 700; color: #475569; }
+
+.result-pill {
+  display: inline-block;
+  min-width: 78px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.result-passed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.result-skipped {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.result-failed,
+.result-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.test-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.test-heading strong {
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.module-badge {
+  display: inline-block;
+  min-width: 86px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  color: #ffffff;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.module-audits { background: #2563eb; }
+.module-users { background: #7c3aed; }
+.module-catalogs { background: #0f766e; }
+.module-auth { background: #ea580c; }
+.module-main { background: #475569; }
+
+.endpoint-line {
+  margin-top: 6px;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.technical-id {
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.logwrapper {
+  background: #f1f5f9;
+}
+
+.logwrapper .log {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+footer { width: 100%; }
+
+@media print {
+  body {
+    min-width: 0;
+    background: #ffffff;
+  }
+
+  .report-hero {
+    padding: 26px;
+  }
+
+  .report-shell,
+  body > #environment-header,
+  body > #environment,
+  body > .summary,
+  body > #results-table {
+    width: calc(100% - 32px);
+  }
+
+  .charts-grid,
+  .modules-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .integration-flow {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .flow-arrow { display: none; }
+  .collapse, .filters input { display: none; }
+}
+</style></head>
+<body>
+<header class="report-hero">
+<div class="hero-layout">
+</div>
+</header>
+<main class="report-shell">
+<section class="executive-section">
+<div class="section-heading">
+<div>
+<h2>Informe de Pruebas de Integración</h2>
+<span>Generado: 08 de julio de 2026</span>
+</div>
+</div>
+<div class="kpi-grid">
+<div class="kpi-card">
+<span class="kpi-label">Casos definidos</span>
+<strong>37</strong>
+<small>Suite completa</small>
+</div>
+<div class="kpi-card kpi-success">
+<span class="kpi-label">Aprobados</span>
+<strong>36</strong>
+<small>100% de los ejecutados</small>
+</div>
+<div class="kpi-card kpi-warning">
+<span class="kpi-label">Tasa de Cobertura</span>
+<strong>97.3%</strong>
+<small>Relación aprobadas / ejecutadas</small>
+</div>
+<div class="kpi-card">
+<span class="kpi-label">Duración Acumulada</span>
+<strong>51.90s</strong>
+<small>Tiempo total de ejecución</small>
+</div>
+</div>
+</section>
+<section class="charts-grid">
+<article class="chart-card">
+<div class="card-heading">
+<span class="section-kicker">Distribución de resultados</span>
+<h2>Estado total de las pruebas</h2>
+</div>
+<div class="chart-layout">
+<svg aria-label="aprobación ejecutada" class="donut-svg" role="img" viewbox="0 0 220 220">
+<circle cx="110.0" cy="110.0" fill="none" r="82" stroke="#e7edf4" stroke-width="28"></circle><circle cx="110.0" cy="110.0" fill="none" pathlength="100" r="82" stroke="#16a34a" stroke-dasharray="97.2973 2.7027" stroke-dashoffset="-0.0000" stroke-width="28" transform="rotate(-90 110.0 110.0)"></circle><circle cx="110.0" cy="110.0" fill="none" pathlength="100" r="82" stroke="#f59e0b" stroke-dasharray="2.7027 97.2973" stroke-dashoffset="-97.2973" stroke-width="28" transform="rotate(-90 110.0 110.0)"></circle><circle cx="110.0" cy="110.0" fill="none" pathlength="100" r="82" stroke="#dc2626" stroke-dasharray="0.0000 100.0000" stroke-dashoffset="-100.0000" stroke-width="28" transform="rotate(-90 110.0 110.0)"></circle>
+<text class="donut-main" text-anchor="middle" x="110.0" y="106.0">100%</text>
+<text class="donut-sub" text-anchor="middle" x="110.0" y="132.0">aprobación ejecutada</text>
+</svg>
+<div class="chart-legend">
+<div><span class="legend-dot" style="background:#16a34a"></span><span>Aprobadas</span><strong>36</strong></div>
+<div><span class="legend-dot" style="background:#f59e0b"></span><span>Omitidas</span><strong>1</strong></div>
+<div><span class="legend-dot" style="background:#dc2626"></span><span>Fallidas</span><strong>0</strong></div>
+</div>
+</div>
+<div class="chart-note">
+        Aprobación de casos ejecutados: <strong>100%</strong>.
+        Cobertura sobre casos planificados: <strong>97.3%</strong>.
+      </div>
+</article>
+<article class="chart-card">
+<div class="card-heading">
+<span class="section-kicker">Cobertura funcional</span>
+<h2>Relación de módulos probados</h2>
+</div>
+<div class="chart-layout">
+<svg aria-label="módulos evaluados" class="donut-svg" role="img" viewbox="0 0 220 220">
+<circle cx="110.0" cy="110.0" fill="none" r="82" stroke="#e7edf4" stroke-width="28"></circle><circle cx="110.0" cy="110.0" fill="none" pathlength="100" r="82" stroke="#2563eb" stroke-dasharray="29.7297 70.2703" stroke-dashoffset="-0.0000" stroke-width="28" transform="rotate(-90 110.0 110.0)"></circle><circle cx="110.0" cy="110.0" fill="none" pathlength="100" r="82" stroke="#7c3aed" stroke-dasharray="21.6216 78.3784" stroke-dashoffset="-29.7297" stroke-width="28" transform="rotate(-90 110.0 110.0)"></circle><circle cx="110.0" cy="110.0" fill="none" pathlength="100" r="82" stroke="#0f766e" stroke-dasharray="18.9189 81.0811" stroke-dashoffset="-51.3514" stroke-width="28" transform="rotate(-90 110.0 110.0)"></circle><circle cx="110.0" cy="110.0" fill="none" pathlength="100" r="82" stroke="#ea580c" stroke-dasharray="16.2162 83.7838" stroke-dashoffset="-70.2703" stroke-width="28" transform="rotate(-90 110.0 110.0)"></circle><circle cx="110.0" cy="110.0" fill="none" pathlength="100" r="82" stroke="#475569" stroke-dasharray="13.5135 86.4865" stroke-dashoffset="-86.4865" stroke-width="28" transform="rotate(-90 110.0 110.0)"></circle>
+<text class="donut-main" text-anchor="middle" x="110.0" y="106.0">5</text>
+<text class="donut-sub" text-anchor="middle" x="110.0" y="132.0">módulos evaluados</text>
+</svg>
+<div class="chart-legend"><div><span class="legend-dot" style="background:#2563eb"></span><span>Auditorías</span><strong>11</strong></div><div><span class="legend-dot" style="background:#7c3aed"></span><span>Usuarios</span><strong>8</strong></div><div><span class="legend-dot" style="background:#0f766e"></span><span>Catálogos</span><strong>7</strong></div><div><span class="legend-dot" style="background:#ea580c"></span><span>Autenticación</span><strong>6</strong></div><div><span class="legend-dot" style="background:#475569"></span><span>Servidor</span><strong>5</strong></div></div>
+</div>
+<div class="chart-note">
+        El módulo de auditorías concentra el mayor número de casos porque integra
+        video, IA, persistencia y consulta posterior.
+      </div>
+</article>
+</section>
+<section class="integration-section">
+<div class="section-heading">
+<div>
+<span class="section-kicker">Flujo de integración</span>
+<div class="integration-flow">
+<div class="flow-node">
+<span>1</span>
+<strong>Cliente Pytest</strong>
+<small>Envía solicitudes HTTP reales</small>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">
+<span>2</span>
+<strong>Endpoints FastAPI</strong>
+<small>Rutas, schemas y dependencias</small>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">
+<span>3</span>
+<strong>Servicios integrados</strong>
+<small>Supabase, Gritsee, YOLO11 y OpenCV</small>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">
+<span>4</span>
+<strong>Persistencia</strong>
+<small>PostgreSQL y estado de la auditoría</small>
+</div>
+<div class="flow-arrow">→</div>
+<div class="flow-node">
+<span>5</span>
+<strong>Verificación posterior</strong>
+<small>Consulta, imagen, detalles y corrección</small>
+</div>
+</div>
+</section>
+<section class="modules-section">
+<div class="section-heading">
+<div>
+<span class="section-kicker">Matriz de cobertura</span>
+<h2>Endpoints verificados por módulo</h2>
+</div>
+<p>
+        Los endpoints de prueba técnica bajo <code>/test</code> fueron excluidos del alcance.
+      </p>
+</div>
+<div class="modules-grid">
+<article class="module-card">
+<div class="module-card-top">
+<span class="module-icon module-icon-main">5</span>
+<div>
+<h3>Servidor y documentación</h3>
+<p class="relation">Cliente de prueba → FastAPI</p>
+</div>
+</div>
+<p class="module-description">Verifica disponibilidad, formato de respuesta y exposición de la documentación técnica.</p>
+<div class="endpoint-list"><span class="endpoint-chip">GET /</span><span class="endpoint-chip">GET /openapi.json</span><span class="endpoint-chip">GET /docs</span></div>
+<div class="module-foot">
+<span>5 aprobadas</span>
+<span>0 omitidas</span>
+<span>0.1 s acumulados</span>
+</div>
+</article>
+<article class="module-card">
+<div class="module-card-top">
+<span class="module-icon module-icon-auth">6</span>
+<div>
+<h3>Autenticación</h3>
+<p class="relation">FastAPI → Supabase Auth → JWT → rutas protegidas</p>
+</div>
+</div>
+<p class="module-description">Comprueba credenciales, emisión del token y autorización sobre recursos administrativos.</p>
+<div class="endpoint-list"><span class="endpoint-chip">POST /users/login</span><span class="endpoint-chip">GET /users/list</span></div>
+<div class="module-foot">
+<span>6 aprobadas</span>
+<span>0 omitidas</span>
+<span>1.2 s acumulados</span>
+</div>
+</article>
+<article class="module-card">
+<div class="module-card-top">
+<span class="module-icon module-icon-catalogs">7</span>
+<div>
+<h3>Catálogos</h3>
+<p class="relation">Router → servicio → PostgreSQL/Supabase</p>
+</div>
+</div>
+<p class="module-description">Valida que los datos de configuración sean recuperados desde la persistencia real.</p>
+<div class="endpoint-list"><span class="endpoint-chip">GET /catalog/statuses</span><span class="endpoint-chip">GET /catalog/stations</span><span class="endpoint-chip">GET /catalog/audit-types</span><span class="endpoint-chip">GET /catalog/schedules/{station_id}/{audit_type_id}</span><span class="endpoint-chip">GET /catalog/assignments</span></div>
+<div class="module-foot">
+<span>7 aprobadas</span>
+<span>0 omitidas</span>
+<span>2.8 s acumulados</span>
+</div>
+</article>
+<article class="module-card">
+<div class="module-card-top">
+<span class="module-icon module-icon-users">8</span>
+<div>
+<h3>Usuarios y asignaciones</h3>
+<p class="relation">JWT administrador → servicio de usuarios → base de datos</p>
+</div>
+</div>
+<p class="module-description">Comprueba permisos, actualización de roles y persistencia de asignaciones administrativas.</p>
+<div class="endpoint-list"><span class="endpoint-chip">GET /users/list</span><span class="endpoint-chip">PUT /users/{user_id}/role</span><span class="endpoint-chip">POST /users/assign-station</span><span class="endpoint-chip">DELETE /users/remove-assignment</span></div>
+<div class="module-foot">
+<span>7 aprobadas</span>
+<span>1 omitidas</span>
+<span>5.6 s acumulados</span>
+</div>
+</article>
+<article class="module-card">
+<div class="module-card-top">
+<span class="module-icon module-icon-audits">11</span>
+<div>
+<h3>Auditorías e inteligencia artificial</h3>
+<p class="relation">Gritsee → YOLO11 → OpenCV → PostgreSQL → API</p>
+</div>
+</div>
+<p class="module-description">Recorre el flujo completo de captura, análisis, almacenamiento, consulta y corrección.</p>
+<div class="endpoint-list"><span class="endpoint-chip">POST /audit/execute/{station_id}/{audit_type_id}</span><span class="endpoint-chip">POST /audit/execute-full-day/{station_id}/{audit_type_id}</span><span class="endpoint-chip">POST /audit/list</span><span class="endpoint-chip">GET /audit/{inspection_id}/details</span><span class="endpoint-chip">GET /audit/{inspection_id}/image</span><span class="endpoint-chip">PUT /audit/{inspection_id}/correct</span></div>
+<div class="module-foot">
+<span>11 aprobadas</span>
+<span>0 omitidas</span>
+<span>38.6 s acumulados</span>
+</div>
+</article>
+</div>
+</section>
+<section class="scope-note">
+<strong>Alcance controlado:</strong>
+    se utilizaron credenciales administrativas del entorno de pruebas.
+    La creación y eliminación permanente de usuarios no formó parte de esta ejecución.
+  </section>
+<section class="technical-section" id="technical-report-anchor">
+<div class="section-heading">
+<div>
+<span class="section-kicker">Evidencia técnica</span>
+<h2>Detalle interactivo de ejecución</h2>
+</div>
+<p>
+        La tabla conserva filtros, ordenamiento, duración y mensajes generados por Pytest.
+      </p>
+</div>
+</section>
+</main>
+
+
+
+<div id="environment-header">
+<h2>Entorno técnico</h2>
+</div>
+<table id="environment"></table>
+<!-- TEMPLATES -->
+<template id="template_environment_row">
+<tr>
+<td></td>
+<td></td>
+</tr>
+</template>
+<template id="template_results-table__body--empty">
+<tbody class="results-table-row">
+<tr id="not-found-message">
+<td colspan="4">No results found. Check the filters.</td>
+</tr>
+</tbody>
+</template>
+<template id="template_results-table__tbody">
+<tbody class="results-table-row">
+<tr class="collapsible">
+</tr>
+<tr class="extras-row">
+<td class="extra" colspan="4">
+<div class="extraHTML"></div>
+<div class="media">
+<div class="media-container">
+<div class="media-container__nav--left">&lt;</div>
+<div class="media-container__viewport">
+<img src=""/>
+<video controls="">
+<source src="" type="video/mp4"/>
+</video>
+</div>
+<div class="media-container__nav--right">&gt;</div>
+</div>
+<div class="media__name"></div>
+<div class="media__counter"></div>
+</div>
+<div class="logwrapper">
+<div class="logexpander"></div>
+<div class="log"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</template>
+<!-- END TEMPLATES -->
+<div class="summary">
+<div class="summary__data">
+<h2>Resumen de ejecución</h2>
+<div class="additional-summary prefix">
+</div>
+<p class="run-count">37 casos definidos · 36 aprobados · 1 omitido · 50 segundos.</p>
+<p class="filter">Seleccione los estados que desea mostrar en el detalle.</p>
+<div class="summary__reload">
+<div class="summary__reload__button hidden" onclick="location.reload()">
+<div>There are still tests running. <br/>Reload this page to get the latest results!</div>
+</div>
+</div>
+<div class="summary__spacer"></div>
+<div class="controls">
+<div class="filters">
+<input checked="true" class="filter" data-test-result="failed" disabled="" name="filter_checkbox" type="checkbox"/>
+<span class="failed">0 Failed,</span>
+<input checked="true" class="filter" data-test-result="passed" name="filter_checkbox" type="checkbox"/>
+<span class="passed">36 Passed,</span>
+<input checked="true" class="filter" data-test-result="skipped" name="filter_checkbox" type="checkbox"/>
+<span class="skipped">1 Skipped,</span>
+<input checked="true" class="filter" data-test-result="xfailed" disabled="" name="filter_checkbox" type="checkbox"/>
+<span class="xfailed">0 Expected failures,</span>
+<input checked="true" class="filter" data-test-result="xpassed" disabled="" name="filter_checkbox" type="checkbox"/>
+<span class="xpassed">0 Unexpected passes,</span>
+<input checked="true" class="filter" data-test-result="error" disabled="" name="filter_checkbox" type="checkbox"/>
+<span class="error">0 Errors,</span>
+<input checked="true" class="filter" data-test-result="rerun" disabled="" name="filter_checkbox" type="checkbox"/>
+<span class="rerun">0 Reruns</span>
+<input checked="true" class="filter" data-test-result="retried" disabled="" name="filter_checkbox" type="checkbox"/>
+<span class="retried">0 Retried,</span>
+</div>
+<div class="collapse">
+<button id="show_all_details">Show all details</button> / <button id="hide_all_details">Hide all details</button>
+</div>
+</div>
+</div>
+<div class="additional-summary summary">
+</div>
+<div class="additional-summary postfix">
+</div>
+</div>
+<table id="results-table">
+<thead id="results-table-head">
+<tr>
+<th class="sortable" data-column-type="result">Resultado</th>
+<th class="sortable" data-column-type="testId">Caso de prueba y endpoint</th>
+<th class="sortable" data-column-type="duration">Duración</th>
+<th>Enlaces</th>
+</tr>
+</thead>
+</table>
+<footer>
+<div data-jsonblob='{"environment": {"Python": "3.13.3", "Platform": "Windows-11-10.0.26200-SP0", "Packages": {"pytest": "9.1.1", "pluggy": "1.6.0"}, "Plugins": {"anyio": "4.12.0", "html": "4.2.0", "metadata": "3.1.1"}}, "tests": {"integration_tests/test_audits.py::test_execute_hourly_audit": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_execute_hourly_audit", "duration": "00:00:15", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Ejecución de auditoría horaria&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;POST /audit/execute/{station_id}/{audit_type_id}&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_execute_hourly_audit&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;00:00:15&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_audits.py::test_list_audits_contains_executed_inspection": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_list_audits_contains_executed_inspection", "duration": "00:00:01", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Persistencia y consulta de la inspección ejecutada&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;POST /audit/list&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_list_audits_contains_executed_inspection&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;00:00:01&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_audits.py::test_get_audit_details": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_get_audit_details", "duration": "672 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Consulta de detalles de una inspección&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /audit/{inspection_id}/details&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_get_audit_details&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;672 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_audits.py::test_get_audit_image": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_get_audit_image", "duration": "00:00:02", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Recuperación de la evidencia visual&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /audit/{inspection_id}/image&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_get_audit_image&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;00:00:02&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_audits.py::test_correct_inspection": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_correct_inspection", "duration": "00:00:04", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Corrección manual y verificación de persistencia&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;PUT /audit/{inspection_id}/correct&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_correct_inspection&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;00:00:04&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_audits.py::test_execute_full_day_audit": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_execute_full_day_audit", "duration": "00:00:13", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Ejecución de auditoría para el día completo&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;POST /audit/execute-full-day/{station_id}/{audit_type_id}&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_execute_full_day_audit&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;00:00:13&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_audits.py::test_execute_audit_without_configured_schedule_returns_404": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_execute_audit_without_configured_schedule_returns_404", "duration": "00:00:01", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Rechazo de horario no configurado&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;POST /audit/execute/{station_id}/{audit_type_id}&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_execute_audit_without_configured_schedule_returns_404&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;00:00:01&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_audits.py::test_get_nonexistent_audit_details_returns_404": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_get_nonexistent_audit_details_returns_404", "duration": "667 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Control de inspección inexistente en detalles&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /audit/{inspection_id}/details&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_get_nonexistent_audit_details_returns_404&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;667 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_audits.py::test_get_nonexistent_audit_image_returns_404": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_get_nonexistent_audit_image_returns_404", "duration": "645 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Control de inspección inexistente en imagen&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /audit/{inspection_id}/image&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_get_nonexistent_audit_image_returns_404&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;645 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_audits.py::test_correct_nonexistent_audit_returns_404": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_correct_nonexistent_audit_returns_404", "duration": "658 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Control de corrección sobre inspección inexistente&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;PUT /audit/{inspection_id}/correct&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_correct_nonexistent_audit_returns_404&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;658 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_audits.py::test_audit_list_without_token_is_rejected": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_audits.py::test_audit_list_without_token_is_rejected", "duration": "2 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-audits\"&gt;Auditorías&lt;/span&gt;&lt;strong&gt;Protección del listado de auditorías&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;POST /audit/list&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_audit_list_without_token_is_rejected&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;2 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_auth.py::test_admin_login_returns_access_token": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_auth.py::test_admin_login_returns_access_token", "duration": "1 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-auth\"&gt;Autenticación&lt;/span&gt;&lt;strong&gt;Inicio de sesión administrativo y obtención de JWT&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;POST /users/login&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_admin_login_returns_access_token&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;1 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_auth.py::test_admin_token_allows_access_to_protected_endpoint": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_auth.py::test_admin_token_allows_access_to_protected_endpoint", "duration": "665 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-auth\"&gt;Autenticación&lt;/span&gt;&lt;strong&gt;Acceso autorizado mediante token administrativo&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /users/list&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_admin_token_allows_access_to_protected_endpoint&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;665 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_auth.py::test_login_with_incorrect_password_returns_401": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_auth.py::test_login_with_incorrect_password_returns_401", "duration": "567 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-auth\"&gt;Autenticación&lt;/span&gt;&lt;strong&gt;Rechazo de contraseña incorrecta&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;POST /users/login&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_login_with_incorrect_password_returns_401&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;567 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_auth.py::test_login_with_invalid_email_format_returns_422": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_auth.py::test_login_with_invalid_email_format_returns_422", "duration": "2 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-auth\"&gt;Autenticación&lt;/span&gt;&lt;strong&gt;Validación del formato de correo&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;POST /users/login&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_login_with_invalid_email_format_returns_422&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;2 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_auth.py::test_protected_endpoint_without_token_is_rejected": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_auth.py::test_protected_endpoint_without_token_is_rejected", "duration": "3 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-auth\"&gt;Autenticación&lt;/span&gt;&lt;strong&gt;Rechazo de acceso sin token&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /users/list&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_protected_endpoint_without_token_is_rejected&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;3 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_auth.py::test_protected_endpoint_with_invalid_token_returns_401": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_auth.py::test_protected_endpoint_with_invalid_token_returns_401", "duration": "3 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-auth\"&gt;Autenticación&lt;/span&gt;&lt;strong&gt;Rechazo de token inválido&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /users/list&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_protected_endpoint_with_invalid_token_returns_401&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;3 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_catalogs.py::test_list_statuses": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_catalogs.py::test_list_statuses", "duration": "497 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-catalogs\"&gt;Catálogos&lt;/span&gt;&lt;strong&gt;Consulta del catálogo de estados&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /catalog/statuses&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_list_statuses&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;497 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_catalogs.py::test_list_stations_contains_test_station": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_catalogs.py::test_list_stations_contains_test_station", "duration": "499 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-catalogs\"&gt;Catálogos&lt;/span&gt;&lt;strong&gt;Consulta y validación de estación configurada&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /catalog/stations&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_list_stations_contains_test_station&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;499 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_catalogs.py::test_list_audit_types_contains_test_audit_type": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_catalogs.py::test_list_audit_types_contains_test_audit_type", "duration": "483 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-catalogs\"&gt;Catálogos&lt;/span&gt;&lt;strong&gt;Consulta y validación del tipo de auditoría&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /catalog/audit-types&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_list_audit_types_contains_test_audit_type&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;483 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_catalogs.py::test_list_schedules_contains_hour_12": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_catalogs.py::test_list_schedules_contains_hour_12", "duration": "656 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-catalogs\"&gt;Catálogos&lt;/span&gt;&lt;strong&gt;Consulta del horario configurado&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /catalog/schedules/{station_id}/{audit_type_id}&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_list_schedules_contains_hour_12&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;656 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_catalogs.py::test_list_assignments": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_catalogs.py::test_list_assignments", "duration": "666 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-catalogs\"&gt;Catálogos&lt;/span&gt;&lt;strong&gt;Consulta de asignaciones existentes&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /catalog/assignments&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_list_assignments&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;666 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_catalogs.py::test_schedules_without_token_are_rejected": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_catalogs.py::test_schedules_without_token_are_rejected", "duration": "2 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-catalogs\"&gt;Catálogos&lt;/span&gt;&lt;strong&gt;Protección de horarios sin autenticación&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /catalog/schedules/{station_id}/{audit_type_id}&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_schedules_without_token_are_rejected&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;2 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_catalogs.py::test_assignments_without_token_are_rejected": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_catalogs.py::test_assignments_without_token_are_rejected", "duration": "2 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-catalogs\"&gt;Catálogos&lt;/span&gt;&lt;strong&gt;Protección de asignaciones sin autenticación&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /catalog/assignments&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_assignments_without_token_are_rejected&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;2 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_main.py::test_root_endpoint_returns_success": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_main.py::test_root_endpoint_returns_success", "duration": "2 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-main\"&gt;Servidor&lt;/span&gt;&lt;strong&gt;Disponibilidad del servidor&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_root_endpoint_returns_success&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;2 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_main.py::test_root_endpoint_returns_expected_message": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_main.py::test_root_endpoint_returns_expected_message", "duration": "3 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-main\"&gt;Servidor&lt;/span&gt;&lt;strong&gt;Validación del mensaje principal&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_root_endpoint_returns_expected_message&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;3 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_main.py::test_root_endpoint_returns_json": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_main.py::test_root_endpoint_returns_json", "duration": "2 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-main\"&gt;Servidor&lt;/span&gt;&lt;strong&gt;Validación del formato JSON&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_root_endpoint_returns_json&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;2 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_main.py::test_openapi_documentation_is_available": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_main.py::test_openapi_documentation_is_available", "duration": "54 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-main\"&gt;Servidor&lt;/span&gt;&lt;strong&gt;Disponibilidad de la especificación OpenAPI&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /openapi.json&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_openapi_documentation_is_available&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;54 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_main.py::test_swagger_documentation_is_available": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_main.py::test_swagger_documentation_is_available", "duration": "2 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-main\"&gt;Servidor&lt;/span&gt;&lt;strong&gt;Disponibilidad de la documentación Swagger&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /docs&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_swagger_documentation_is_available&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;2 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_users.py::test_list_users_contains_authenticated_admin": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_users.py::test_list_users_contains_authenticated_admin", "duration": "659 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-users\"&gt;Usuarios&lt;/span&gt;&lt;strong&gt;Consulta del administrador autenticado&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /users/list&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_list_users_contains_authenticated_admin&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;659 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_users.py::test_update_admin_role_without_changing_permissions": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_users.py::test_update_admin_role_without_changing_permissions", "duration": "00:00:01", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-users\"&gt;Usuarios&lt;/span&gt;&lt;strong&gt;Actualización controlada del rol administrativo&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;PUT /users/{user_id}/role&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_update_admin_role_without_changing_permissions&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;00:00:01&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_users.py::test_update_nonexistent_user_returns_404": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_users.py::test_update_nonexistent_user_returns_404", "duration": "656 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-users\"&gt;Usuarios&lt;/span&gt;&lt;strong&gt;Control de usuario inexistente&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;PUT /users/{user_id}/role&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_update_nonexistent_user_returns_404&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;656 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_users.py::test_assign_station_to_admin": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_users.py::test_assign_station_to_admin", "duration": "00:00:02", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-users\"&gt;Usuarios&lt;/span&gt;&lt;strong&gt;Asignación de estación y comprobación en base de datos&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;POST /users/assign-station&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_assign_station_to_admin&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;00:00:02&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_users.py::test_remove_station_assignment_from_admin": [{"extras": [], "result": "Skipped", "testId": "integration_tests/test_users.py::test_remove_station_assignment_from_admin", "duration": "643 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-skipped\"&gt;Omitida&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-users\"&gt;Usuarios&lt;/span&gt;&lt;strong&gt;Eliminación segura de una asignación temporal&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;DELETE /users/remove-assignment&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_remove_station_assignment_from_admin&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;643 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "(&amp;#x27;C:\\\\Proyectos\\\\MIC-Carrera-Verdesoto\\\\03. Server\\\\AuditAIServer\\\\app\\\\integration_tests\\\\test_users.py&amp;#x27;, 329, &amp;#x27;Skipped: El administrador ya tenía la asignación estación 1, tipo de auditoría 1. La prueba se omite para no borrar una configuración preexistente.&amp;#x27;)\n"}], "integration_tests/test_users.py::test_remove_nonexistent_assignment_returns_404": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_users.py::test_remove_nonexistent_assignment_returns_404", "duration": "657 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-users\"&gt;Usuarios&lt;/span&gt;&lt;strong&gt;Control de asignación inexistente&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;DELETE /users/remove-assignment&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_remove_nonexistent_assignment_returns_404&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;657 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_users.py::test_user_list_without_token_is_rejected": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_users.py::test_user_list_without_token_is_rejected", "duration": "3 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-users\"&gt;Usuarios&lt;/span&gt;&lt;strong&gt;Protección del listado de usuarios&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;GET /users/list&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_user_list_without_token_is_rejected&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;3 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}], "integration_tests/test_users.py::test_update_role_without_token_is_rejected": [{"extras": [], "result": "Passed", "testId": "integration_tests/test_users.py::test_update_role_without_token_is_rejected", "duration": "10 ms", "resultsTableRow": ["&lt;td class=\"col-result\"&gt;&lt;span class=\"result-pill result-passed\"&gt;Aprobada&lt;/span&gt;&lt;/td&gt;", "&lt;td class=\"col-testId\"&gt;&lt;div class=\"test-heading\"&gt;&lt;span class=\"module-badge module-users\"&gt;Usuarios&lt;/span&gt;&lt;strong&gt;Protección de actualización de roles&lt;/strong&gt;&lt;/div&gt;&lt;div class=\"endpoint-line\"&gt;PUT /users/{user_id}/role&lt;/div&gt;&lt;div class=\"technical-id\"&gt;test_update_role_without_token_is_rejected&lt;/div&gt;&lt;/td&gt;", "&lt;td class=\"col-duration\"&gt;10 ms&lt;/td&gt;", "&lt;td class=\"col-links\"&gt;&lt;/td&gt;"], "log": "No log output captured."}]}, "renderCollapsed": ["passed"], "initialSort": "result", "title": "Informe de Pruebas de Integración - AuditAI"}' id="data-container"></div>
+<script>
+      (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
+const { getCollapsedCategory, setCollapsedIds } = require('./storage.js')
+
+class DataManager {
+    setManager(data) {
+        const collapsedCategories = [...getCollapsedCategory(data.renderCollapsed)]
+        const collapsedIds = []
+        const tests = Object.values(data.tests).flat().map((test, index) => {
+            const collapsed = collapsedCategories.includes(test.result.toLowerCase())
+            const id = `test_${index}`
+            if (collapsed) {
+                collapsedIds.push(id)
+            }
+            return {
+                ...test,
+                id,
+                collapsed,
+            }
+        })
+        const dataBlob = { ...data, tests }
+        this.data = { ...dataBlob }
+        this.renderData = { ...dataBlob }
+        setCollapsedIds(collapsedIds)
+    }
+
+    get allData() {
+        return { ...this.data }
+    }
+
+    resetRender() {
+        this.renderData = { ...this.data }
+    }
+
+    setRender(data) {
+        this.renderData.tests = [...data]
+    }
+
+    toggleCollapsedItem(id) {
+        this.renderData.tests = this.renderData.tests.map((test) =>
+            test.id === id ? { ...test, collapsed: !test.collapsed } : test,
+        )
+    }
+
+    set allCollapsed(collapsed) {
+        this.renderData = { ...this.renderData, tests: [...this.renderData.tests.map((test) => (
+            { ...test, collapsed }
+        ))] }
+    }
+
+    get testSubset() {
+        return [...this.renderData.tests]
+    }
+
+    get environment() {
+        return this.renderData.environment
+    }
+
+    get initialSort() {
+        return this.data.initialSort
+    }
+}
+
+module.exports = {
+    manager: new DataManager(),
+}
+
+},{"./storage.js":8}],2:[function(require,module,exports){
+const mediaViewer = require('./mediaviewer.js')
+const templateEnvRow = document.getElementById('template_environment_row')
+const templateResult = document.getElementById('template_results-table__tbody')
+
+function htmlToElements(html) {
+    const temp = document.createElement('template')
+    temp.innerHTML = html
+    return temp.content.childNodes
+}
+
+const find = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return elem.querySelector(selector)
+}
+
+const findAll = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return [...elem.querySelectorAll(selector)]
+}
+
+const dom = {
+    getStaticRow: (key, value) => {
+        const envRow = templateEnvRow.content.cloneNode(true)
+        const isObj = typeof value === 'object' && value !== null
+        const values = isObj ? Object.keys(value).map((k) => `${k}: ${value[k]}`) : null
+
+        const valuesElement = htmlToElements(
+            values ? `<ul>${values.map((val) => `<li>${val}</li>`).join('')}<ul>` : `<div>${value}</div>`)[0]
+        const td = findAll('td', envRow)
+        td[0].textContent = key
+        td[1].appendChild(valuesElement)
+
+        return envRow
+    },
+    getResultTBody: ({ testId, id, log, extras, resultsTableRow, tableHtml, result, collapsed }) => {
+        const resultBody = templateResult.content.cloneNode(true)
+        resultBody.querySelector('tbody').classList.add(result.toLowerCase())
+        resultBody.querySelector('tbody').id = testId
+        resultBody.querySelector('.collapsible').dataset.id = id
+
+        resultsTableRow.forEach((html) => {
+            const t = document.createElement('template')
+            t.innerHTML = html
+            resultBody.querySelector('.collapsible').appendChild(t.content)
+        })
+
+        if (log) {
+            // Wrap lines starting with "E" with span.error to color those lines red
+            const wrappedLog = log.replace(/^E.*$/gm, (match) => `<span class="error">${match}</span>`)
+            resultBody.querySelector('.log').innerHTML = wrappedLog
+        } else {
+            resultBody.querySelector('.log').remove()
+        }
+
+        if (collapsed) {
+            resultBody.querySelector('.collapsible > .col-result')?.classList.add('collapsed')
+            resultBody.querySelector('.extras-row').classList.add('hidden')
+        } else {
+            resultBody.querySelector('.collapsible > .col-result')?.classList.remove('collapsed')
+        }
+
+        const media = []
+        extras?.forEach(({ name, format_type, content }) => {
+            if (['image', 'video'].includes(format_type)) {
+                media.push({ path: content, name, format_type })
+            }
+
+            if (format_type === 'html') {
+                resultBody.querySelector('.extraHTML').insertAdjacentHTML('beforeend', `<div>${content}</div>`)
+            }
+        })
+        mediaViewer.setup(resultBody, media)
+
+        // Add custom html from the pytest_html_results_table_html hook
+        tableHtml?.forEach((item) => {
+            resultBody.querySelector('td[class="extra"]').insertAdjacentHTML('beforeend', item)
+        })
+
+        return resultBody
+    },
+}
+
+module.exports = {
+    dom,
+    htmlToElements,
+    find,
+    findAll,
+}
+
+},{"./mediaviewer.js":6}],3:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const storageModule = require('./storage.js')
+
+const getFilteredSubSet = (filter) =>
+    manager.allData.tests.filter(({ result }) => filter.includes(result.toLowerCase()))
+
+const doInitFilter = () => {
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+}
+
+const doFilter = (type, show) => {
+    if (show) {
+        storageModule.showCategory(type)
+    } else {
+        storageModule.hideCategory(type)
+    }
+
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+
+    const sortColumn = storageModule.getSort()
+    doSort(sortColumn, true)
+}
+
+module.exports = {
+    doFilter,
+    doInitFilter,
+}
+
+},{"./datamanager.js":1,"./sort.js":7,"./storage.js":8}],4:[function(require,module,exports){
+const { redraw, bindEvents, renderStatic } = require('./main.js')
+const { doInitFilter } = require('./filter.js')
+const { doInitSort } = require('./sort.js')
+const { manager } = require('./datamanager.js')
+const data = JSON.parse(document.getElementById('data-container').dataset.jsonblob)
+
+function init() {
+    manager.setManager(data)
+    doInitFilter()
+    doInitSort()
+    renderStatic()
+    redraw()
+    bindEvents()
+}
+
+init()
+
+},{"./datamanager.js":1,"./filter.js":3,"./main.js":5,"./sort.js":7}],5:[function(require,module,exports){
+const { dom, find, findAll } = require('./dom.js')
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const { doFilter } = require('./filter.js')
+const {
+    getVisible,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    getSortDirection,
+    possibleFilters,
+} = require('./storage.js')
+
+const removeChildren = (node) => {
+    while (node.firstChild) {
+        node.removeChild(node.firstChild)
+    }
+}
+
+const renderStatic = () => {
+    const renderEnvironmentTable = () => {
+        const environment = manager.environment
+        const rows = Object.keys(environment).map((key) => dom.getStaticRow(key, environment[key]))
+        const table = document.getElementById('environment')
+        removeChildren(table)
+        rows.forEach((row) => table.appendChild(row))
+    }
+    renderEnvironmentTable()
+}
+
+const addItemToggleListener = (elem) => {
+    elem.addEventListener('click', ({ target }) => {
+        const id = target.parentElement.dataset.id
+        manager.toggleCollapsedItem(id)
+
+        const collapsedIds = getCollapsedIds()
+        if (collapsedIds.includes(id)) {
+            const updated = collapsedIds.filter((item) => item !== id)
+            setCollapsedIds(updated)
+        } else {
+            collapsedIds.push(id)
+            setCollapsedIds(collapsedIds)
+        }
+        redraw()
+    })
+}
+
+const renderContent = (tests) => {
+    const sortAttr = getSort(manager.initialSort)
+    const sortAsc = JSON.parse(getSortDirection())
+    const rows = tests.map(dom.getResultTBody)
+    const table = document.getElementById('results-table')
+    const tableHeader = document.getElementById('results-table-head')
+
+    const newTable = document.createElement('table')
+    newTable.id = 'results-table'
+
+    // remove all sorting classes and set the relevant
+    findAll('.sortable', tableHeader).forEach((elem) => elem.classList.remove('asc', 'desc'))
+    tableHeader.querySelector(`.sortable[data-column-type="${sortAttr}"]`)?.classList.add(sortAsc ? 'desc' : 'asc')
+    newTable.appendChild(tableHeader)
+
+    if (!rows.length) {
+        const emptyTable = document.getElementById('template_results-table__body--empty').content.cloneNode(true)
+        newTable.appendChild(emptyTable)
+    } else {
+        rows.forEach((row) => {
+            if (!!row) {
+                findAll('.collapsible td:not(.col-links', row).forEach(addItemToggleListener)
+                find('.logexpander', row).addEventListener('click',
+                    (evt) => evt.target.parentNode.classList.toggle('expanded'),
+                )
+                newTable.appendChild(row)
+            }
+        })
+    }
+
+    table.replaceWith(newTable)
+}
+
+const renderDerived = () => {
+    const currentFilter = getVisible()
+    possibleFilters.forEach((result) => {
+        const input = document.querySelector(`input[data-test-result="${result}"]`)
+        input.checked = currentFilter.includes(result)
+    })
+}
+
+const bindEvents = () => {
+    const filterColumn = (evt) => {
+        const { target: element } = evt
+        const { testResult } = element.dataset
+
+        doFilter(testResult, element.checked)
+        const collapsedIds = getCollapsedIds()
+        const updated = manager.renderData.tests.map((test) => {
+            return {
+                ...test,
+                collapsed: collapsedIds.includes(test.id),
+            }
+        })
+        manager.setRender(updated)
+        redraw()
+    }
+
+    const header = document.getElementById('environment-header')
+    header.addEventListener('click', () => {
+        const table = document.getElementById('environment')
+        table.classList.toggle('hidden')
+        header.classList.toggle('collapsed')
+    })
+
+    findAll('input[name="filter_checkbox"]').forEach((elem) => {
+        elem.addEventListener('click', filterColumn)
+    })
+
+    findAll('.sortable').forEach((elem) => {
+        elem.addEventListener('click', (evt) => {
+            const { target: element } = evt
+            const { columnType } = element.dataset
+            doSort(columnType)
+            redraw()
+        })
+    })
+
+    document.getElementById('show_all_details').addEventListener('click', () => {
+        manager.allCollapsed = false
+        setCollapsedIds([])
+        redraw()
+    })
+    document.getElementById('hide_all_details').addEventListener('click', () => {
+        manager.allCollapsed = true
+        const allIds = manager.renderData.tests.map((test) => test.id)
+        setCollapsedIds(allIds)
+        redraw()
+    })
+}
+
+const redraw = () => {
+    const { testSubset } = manager
+
+    renderContent(testSubset)
+    renderDerived()
+}
+
+module.exports = {
+    redraw,
+    bindEvents,
+    renderStatic,
+}
+
+},{"./datamanager.js":1,"./dom.js":2,"./filter.js":3,"./sort.js":7,"./storage.js":8}],6:[function(require,module,exports){
+class MediaViewer {
+    constructor(assets) {
+        this.assets = assets
+        this.index = 0
+    }
+
+    nextActive() {
+        this.index = this.index === this.assets.length - 1 ? 0 : this.index + 1
+        return [this.activeFile, this.index]
+    }
+
+    prevActive() {
+        this.index = this.index === 0 ? this.assets.length - 1 : this.index -1
+        return [this.activeFile, this.index]
+    }
+
+    get currentIndex() {
+        return this.index
+    }
+
+    get activeFile() {
+        return this.assets[this.index]
+    }
+}
+
+
+const setup = (resultBody, assets) => {
+    if (!assets.length) {
+        resultBody.querySelector('.media').classList.add('hidden')
+        return
+    }
+
+    const mediaViewer = new MediaViewer(assets)
+    const container = resultBody.querySelector('.media-container')
+    const leftArrow = resultBody.querySelector('.media-container__nav--left')
+    const rightArrow = resultBody.querySelector('.media-container__nav--right')
+    const mediaName = resultBody.querySelector('.media__name')
+    const counter = resultBody.querySelector('.media__counter')
+    const imageEl = resultBody.querySelector('img')
+    const sourceEl = resultBody.querySelector('source')
+    const videoEl = resultBody.querySelector('video')
+
+    const setImg = (media, index) => {
+        if (media?.format_type === 'image') {
+            imageEl.src = media.path
+
+            imageEl.classList.remove('hidden')
+            videoEl.classList.add('hidden')
+        } else if (media?.format_type === 'video') {
+            sourceEl.src = media.path
+
+            videoEl.classList.remove('hidden')
+            imageEl.classList.add('hidden')
+        }
+
+        mediaName.innerText = media?.name
+        counter.innerText = `${index + 1} / ${assets.length}`
+    }
+    setImg(mediaViewer.activeFile, mediaViewer.currentIndex)
+
+    const moveLeft = () => {
+        const [media, index] = mediaViewer.prevActive()
+        setImg(media, index)
+    }
+    const doRight = () => {
+        const [media, index] = mediaViewer.nextActive()
+        setImg(media, index)
+    }
+    const openImg = () => {
+        window.open(mediaViewer.activeFile.path, '_blank')
+    }
+    if (assets.length === 1) {
+        container.classList.add('media-container--fullscreen')
+    } else {
+        leftArrow.addEventListener('click', moveLeft)
+        rightArrow.addEventListener('click', doRight)
+    }
+    imageEl.addEventListener('click', openImg)
+}
+
+module.exports = {
+    setup,
+}
+
+},{}],7:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const storageModule = require('./storage.js')
+
+const genericSort = (list, key, ascending, customOrder) => {
+    let sorted
+    if (customOrder) {
+        sorted = list.sort((a, b) => {
+            const aValue = a.result.toLowerCase()
+            const bValue = b.result.toLowerCase()
+
+            const aIndex = customOrder.findIndex((item) => item.toLowerCase() === aValue)
+            const bIndex = customOrder.findIndex((item) => item.toLowerCase() === bValue)
+
+            // Compare the indices to determine the sort order
+            return aIndex - bIndex
+        })
+    } else {
+        sorted = list.sort((a, b) => a[key] === b[key] ? 0 : a[key] > b[key] ? 1 : -1)
+    }
+
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const durationSort = (list, ascending) => {
+    const parseDuration = (duration) => {
+        if (duration.includes(':')) {
+            // If it's in the format "HH:mm:ss"
+            const [hours, minutes, seconds] = duration.split(':').map(Number)
+            return (hours * 3600 + minutes * 60 + seconds) * 1000
+        } else {
+            // If it's in the format "nnn ms"
+            return parseInt(duration)
+        }
+    }
+    const sorted = list.sort((a, b) => parseDuration(a['duration']) - parseDuration(b['duration']))
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const doInitSort = () => {
+    const type = storageModule.getSort(manager.initialSort)
+    const ascending = storageModule.getSortDirection()
+    const list = manager.testSubset
+    const initialOrder = ['Error', 'Failed', 'Rerun', 'XFailed', 'XPassed', 'Skipped', 'Passed']
+
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    if (type?.toLowerCase() === 'original') {
+        manager.setRender(list)
+    } else {
+        let sortedList
+        switch (type) {
+        case 'duration':
+            sortedList = durationSort(list, ascending)
+            break
+        case 'result':
+            sortedList = genericSort(list, type, ascending, initialOrder)
+            break
+        default:
+            sortedList = genericSort(list, type, ascending)
+            break
+        }
+        manager.setRender(sortedList)
+    }
+}
+
+const doSort = (type, skipDirection) => {
+    const newSortType = storageModule.getSort(manager.initialSort) !== type
+    const currentAsc = storageModule.getSortDirection()
+    let ascending
+    if (skipDirection) {
+        ascending = currentAsc
+    } else {
+        ascending = newSortType ? false : !currentAsc
+    }
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    const list = manager.testSubset
+    const sortedList = type === 'duration' ? durationSort(list, ascending) : genericSort(list, type, ascending)
+    manager.setRender(sortedList)
+}
+
+module.exports = {
+    doInitSort,
+    doSort,
+}
+
+},{"./datamanager.js":1,"./storage.js":8}],8:[function(require,module,exports){
+const possibleFilters = [
+    'passed',
+    'skipped',
+    'failed',
+    'error',
+    'xfailed',
+    'xpassed',
+    'rerun',
+]
+
+const getVisible = () => {
+    const url = new URL(window.location.href)
+    const settings = new URLSearchParams(url.search).get('visible')
+    const lower = (item) => {
+        const lowerItem = item.toLowerCase()
+        if (possibleFilters.includes(lowerItem)) {
+            return lowerItem
+        }
+        return null
+    }
+    return settings === null ?
+        possibleFilters :
+        [...new Set(settings?.split(',').map(lower).filter((item) => item))]
+}
+
+const hideCategory = (categoryToHide) => {
+    const url = new URL(window.location.href)
+    const visibleParams = new URLSearchParams(url.search).get('visible')
+    const currentVisible = visibleParams ? visibleParams.split(',') : [...possibleFilters]
+    const settings = [...new Set(currentVisible)].filter((f) => f !== categoryToHide).join(',')
+
+    url.searchParams.set('visible', settings)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const showCategory = (categoryToShow) => {
+    if (typeof window === 'undefined') {
+        return
+    }
+    const url = new URL(window.location.href)
+    const currentVisible = new URLSearchParams(url.search).get('visible')?.split(',').filter(Boolean) ||
+        [...possibleFilters]
+    const settings = [...new Set([categoryToShow, ...currentVisible])]
+    const noFilter = possibleFilters.length === settings.length || !settings.length
+
+    noFilter ? url.searchParams.delete('visible') : url.searchParams.set('visible', settings.join(','))
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getSort = (initialSort) => {
+    const url = new URL(window.location.href)
+    let sort = new URLSearchParams(url.search).get('sort')
+    if (!sort) {
+        sort = initialSort || 'result'
+    }
+    return sort
+}
+
+const setSort = (type) => {
+    const url = new URL(window.location.href)
+    url.searchParams.set('sort', type)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getCollapsedCategory = (renderCollapsed) => {
+    let categories
+    if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href)
+        const collapsedItems = new URLSearchParams(url.search).get('collapsed')
+        switch (true) {
+        case !renderCollapsed && collapsedItems === null:
+            categories = ['passed']
+            break
+        case collapsedItems?.length === 0 || /^["']{2}$/.test(collapsedItems):
+            categories = []
+            break
+        case /^all$/.test(collapsedItems) || collapsedItems === null && /^all$/.test(renderCollapsed):
+            categories = [...possibleFilters]
+            break
+        default:
+            categories = collapsedItems?.split(',').map((item) => item.toLowerCase()) || renderCollapsed
+            break
+        }
+    } else {
+        categories = []
+    }
+    return categories
+}
+
+const getSortDirection = () => JSON.parse(sessionStorage.getItem('sortAsc')) || false
+const setSortDirection = (ascending) => sessionStorage.setItem('sortAsc', ascending)
+
+const getCollapsedIds = () => JSON.parse(sessionStorage.getItem('collapsedIds')) || []
+const setCollapsedIds = (list) => sessionStorage.setItem('collapsedIds', JSON.stringify(list))
+
+module.exports = {
+    getVisible,
+    hideCategory,
+    showCategory,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    setSort,
+    getSortDirection,
+    setSortDirection,
+    getCollapsedCategory,
+    possibleFilters,
+}
+
+},{}]},{},[4]);
+    </script>
+</footer>
+<script>
+(function () {
+  function translateInterface() {
+    const mapping = {
+      '0 Failed,': '0 Fallidas,',
+      '36 Passed,': '36 Aprobadas,',
+      '1 Skipped,': '1 Omitida,',
+      '0 Expected failures,': '0 Fallos esperados,',
+      '0 Unexpected passes,': '0 Aprobaciones inesperadas,',
+      '0 Errors,': '0 Errores,',
+      '0 Reruns': '0 Reejecuciones',
+      '0 Retried,': '0 Reintentos,'
+    };
+
+    document.querySelectorAll('.filters span').forEach(function (el) {
+      const key = el.textContent.trim();
+      if (mapping[key]) el.textContent = mapping[key];
+    });
+
+    const show = document.getElementById('show_all_details');
+    const hide = document.getElementById('hide_all_details');
+    if (show) show.textContent = 'Mostrar detalles';
+    if (hide) hide.textContent = 'Ocultar detalles';
+  }
+
+  translateInterface();
+
+  const observer = new MutationObserver(function () {
+    translateInterface();
+  });
+
+  const resultsTable = document.getElementById('results-table');
+  if (resultsTable) {
+    observer.observe(resultsTable.parentNode, { childList: true, subtree: true });
+  }
+})();
+</script></body>
+</html>

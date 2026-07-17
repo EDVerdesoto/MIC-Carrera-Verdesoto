@@ -1,0 +1,62 @@
+{
+  "pickles": {
+    "exg_threshold": 130,
+    "saturation_threshold": 40,
+    "morph_kernel_size": [3, 3],
+    "min_contour_area": 30,
+    "min_percentage": 50.0  
+  },
+  "tomato": {
+    "spectral_threshold": 120,
+    "saturation_threshold": 60,
+    "morph_kernel_size": [3, 3],
+    "min_contour_area": 30,
+    "min_percentage": 45.0
+  },
+  "pepper": {
+    "b_channel_threshold": 156,
+    "close_kernel_size": [5, 5],
+    "erode_kernel_size": [3, 3],
+    "min_contour_area": 50,
+    "min_percentage": 40.0
+  },
+  "onion": {
+    "gray_lower": 145,
+    "gray_upper": 170,
+    "min_percentage": 55.0
+  },
+  "lettuce": {
+    "exg_threshold": 150,
+    "min_contour_area": 30,
+    "min_percentage": 60.0
+  },
+  "bacon": {
+    "diff_threshold": 135,
+    "dark_hsv_lower": [0, 20, 0],
+    "dark_hsv_upper": [180, 255, 60],
+    "min_contour_area": 400,
+    "min_percentage": 50.0
+  },
+  "ketchup": {
+    "spectral_threshold": 18,
+    "median_blur_size": 7,
+    "min_percentage": 15.0
+  },
+  "mayo": {
+    "k_clusters": 3,
+    "gaussian_blur_size": [7, 7],
+    "min_percentage": 15.0
+  },
+  "jalapeno": {
+    "exg_threshold": 105,
+    "sat_threshold_main": 40,
+    "val_threshold_shine": 150,
+    "sat_threshold_shine": 15,
+    "hue_range_lower": [15, 0, 0],
+    "hue_range_upper": [95, 255, 255],
+    "morph_open_size": [5, 5],
+    "morph_close_size": [15, 15],
+    "min_contour_area": 100,
+    "min_percentage": 50.0
+  }
+}
